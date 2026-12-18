@@ -1,23 +1,43 @@
 :root {
-  color-scheme: light;
-  --paper: #eef0f4;
-  --paper-2: #e2e5ec;
-  --card: #ffffff;
-  --ink: #101114;
-  --ink-soft: #3c3f49;
-  --muted: #636877;
-  --line: #c8ccd6;
-  --pink: #ff3d8a;
-  --pink-ink: #c4135b;
-  --pink-soft: #ffe1ec;
-  --blue: #1849ff;
-  --blue-soft: #e2e8ff;
-  --lime: #c7f53f;
-  --lime-soft: #f0f9d4;
-  --violet: #6a43d8;
-  --teal: #00806f;
-  --amber: #a15c00;
-  --orange: #c2410c;
+  color-scheme: dark;
+
+  /* Surfaces step from the page up to raised cards. Everything else keys off them. */
+  --paper: #09090b;
+  --paper-2: #111115;
+  --card: #18181f;
+
+  /* --ink is body text on dark surfaces; --on-accent is the text colour used
+     when the same ink has to sit on a pink or lime fill instead. */
+  --ink: #f6f1f4;
+  --ink-soft: #c6bec7;
+  --muted: #8b8490;
+  --on-accent: #1b0f16;
+
+  /* --line separates rows inside a card, --edge outlines a card, --edge-strong
+     is reserved for controls so they still read as tappable at a glance. */
+  --line: #26262e;
+  --edge: rgba(246, 241, 244, 0.16);
+  --edge-strong: rgba(246, 241, 244, 0.44);
+
+  /* Hard offset shadows survive the move to dark, but only as a tinted block:
+     a near-black shadow would vanish against the page. */
+  --offset: #331c29;
+  --offset-blue: #1d2742;
+
+  --pink: #f472b6;
+  --pink-ink: #f9a8d4;
+  --pink-soft: #2b1622;
+  --blue: #7aa2ff;
+  --blue-soft: #16203a;
+  --lime: #d9f99d;
+  --lime-soft: #1c2612;
+  --violet: #c4b5fd;
+  --teal: #5eead4;
+  --teal-soft: #0f2b27;
+  --amber: #fbbf24;
+  --amber-soft: #2c2210;
+  --pink-deep: #be185d;
+  --orange: #fb923c;
   --font-display: 'Bricolage Grotesque', 'Arial Black', 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
@@ -99,7 +119,7 @@ a {
 
 ::selection {
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -132,10 +152,10 @@ a {
   left: 16px;
   z-index: 200;
   padding: 11px 16px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--on-accent);
   border-radius: 4px;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
@@ -153,7 +173,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(238, 240, 244, 0.94);
+  background: rgba(17, 17, 21, 0.92);
   border-bottom: 1.5px solid var(--ink);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -285,20 +305,20 @@ a {
 .btn--primary {
   border-color: var(--pink);
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
   border-color: var(--lime);
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .btn--ghost {
   border-color: var(--ink);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--offset);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 500;
@@ -326,19 +346,19 @@ a {
 .btn--secondary:hover:not(:disabled) {
   border-color: var(--blue);
   background: var(--blue);
-  color: #fff;
-  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--offset);
 }
 
 .btn--secondary:active:not(:disabled) {
-  box-shadow: 1px 1px 0 var(--ink);
+  box-shadow: 1px 1px 0 var(--offset);
 }
 
 .spinner {
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(16, 17, 20, 0.25);
+  border: 2px solid rgba(246, 241, 244, 0.25);
   border-top-color: var(--ink);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -373,7 +393,7 @@ a {
   position: absolute;
   inset: 0 0 0 52%;
   pointer-events: none;
-  background-image: radial-gradient(rgba(16, 17, 20, 0.55) 1px, transparent 1.3px);
+  background-image: radial-gradient(rgba(246, 241, 244, 0.5) 1px, transparent 1.3px);
   background-size: 12px 12px;
   opacity: 0.42;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
@@ -402,7 +422,7 @@ a {
 
 .hero__ring--inner {
   inset: 19%;
-  border: 2px dashed rgba(16, 17, 20, 0.32);
+  border: 2px dashed rgba(246, 241, 244, 0.3);
 }
 
 .hero__beat {
@@ -411,7 +431,7 @@ a {
   left: 34%;
   width: 32%;
   aspect-ratio: 1;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--on-accent);
   border-radius: 50%;
   background: var(--pink);
 }
@@ -420,7 +440,7 @@ a {
   content: '';
   position: absolute;
   inset: 29%;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--on-accent);
   border-radius: 50%;
   background: var(--paper);
 }
@@ -453,7 +473,7 @@ a {
 .hero__kicker-mark {
   width: 10px;
   height: 10px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   background: var(--pink);
   flex: none;
 }
@@ -478,7 +498,7 @@ a {
   margin-inline: -0.02em;
   padding: 0 0.07em;
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .hero__lead {
@@ -527,8 +547,8 @@ a {
   padding: clamp(20px, 2.4vw, 28px);
   border: 2px solid var(--ink);
   border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--card);
+  color: var(--ink);
   box-shadow: 10px 10px 0 var(--pink);
 }
 
@@ -589,21 +609,21 @@ a {
   gap: 10px;
   height: 54px;
   padding-inline: 14px;
-  border: 2px solid #fff;
+  border: 2px solid var(--edge-strong);
   border-radius: 4px;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .search-input:focus-within {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(24, 73, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(122, 162, 255, 0.4);
 }
 
 .search-input.is-invalid {
   border-color: var(--pink);
-  box-shadow: 0 0 0 3px rgba(255, 61, 138, 0.35);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.35);
 }
 
 .search-input__icon {
@@ -627,7 +647,7 @@ a {
 }
 
 .search-input input::placeholder {
-  color: #737887;
+  color: var(--muted);
   opacity: 1;
 }
 
@@ -642,7 +662,7 @@ a {
   align-items: flex-start;
   gap: 8px;
   margin-top: 12px;
-  color: #ffb1cb;
+  color: var(--pink-ink);
   font-size: 0.86rem;
   line-height: 1.45;
 }
@@ -695,7 +715,7 @@ a {
 .sample-chip:focus-visible {
   border-color: var(--lime);
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .search-card__note {
@@ -741,7 +761,7 @@ a {
   border: 1.5px solid var(--ink);
   border-radius: 10px;
   background: var(--card);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--offset);
 }
 
 .player-card::before {
@@ -752,7 +772,7 @@ a {
   left: 0;
   height: 88px;
   border-bottom: 1.5px solid var(--ink);
-  background-color: var(--ink);
+  background-color: var(--paper);
   background-image:
     repeating-linear-gradient(90deg, transparent 0 31px, rgba(238, 240, 244, 0.13) 31px 32px),
     linear-gradient(90deg, transparent 0 68%, var(--pink) 68% 84%, var(--blue) 84% 100%);
@@ -805,7 +825,7 @@ a {
   display: grid;
   place-items: center;
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 800;
@@ -845,17 +865,17 @@ a {
 }
 
 .source-badge--live {
-  background: #dff5ef;
+  background: var(--teal-soft);
 }
 
 .source-badge--cache {
-  background: #fff0d4;
+  background: var(--amber-soft);
 }
 
 .role-badge {
   border-color: var(--blue);
   background: var(--blue);
-  color: #fff;
+  color: var(--paper);
 }
 
 .player-name {
@@ -916,7 +936,7 @@ a {
 }
 
 .player-stats .player-stat--accent {
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   border-radius: 4px;
   background: var(--pink);
   padding: 9px 12px;
@@ -959,7 +979,7 @@ a {
 
 .player-stats .player-stat--accent dd,
 .player-stats .player-stat--accent dd span {
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 /* Sections and panels */
@@ -1053,10 +1073,10 @@ a {
   flex-direction: column;
   background-color: var(--card);
   background-image:
-    linear-gradient(rgba(16, 17, 20, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 17, 20, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(246, 241, 244, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 241, 244, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--offset);
 }
 
 .radar {
@@ -1076,18 +1096,18 @@ a {
 }
 
 .radar__ring {
-  fill: rgba(255, 255, 255, 0.64);
-  stroke: rgba(16, 17, 20, 0.24);
+  fill: rgba(246, 241, 244, 0.04);
+  stroke: rgba(246, 241, 244, 0.22);
   stroke-width: 1;
 }
 
 .radar__ring--outer {
-  stroke: rgba(16, 17, 20, 0.62);
+  stroke: rgba(246, 241, 244, 0.5);
   stroke-width: 1.5;
 }
 
 .radar__spoke {
-  stroke: rgba(16, 17, 20, 0.2);
+  stroke: rgba(246, 241, 244, 0.18);
   stroke-width: 1;
 }
 
@@ -1208,10 +1228,10 @@ a {
 
 .index-block {
   padding: 18px 18px 16px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   border-radius: 6px;
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .index-label {
@@ -1225,7 +1245,7 @@ a {
 
 .index-value {
   margin-top: 4px;
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-size: clamp(3.35rem, 5.4vw, 4.7rem);
   font-weight: 800;
@@ -1246,7 +1266,7 @@ a {
 
 .index-block h3 {
   margin-top: 10px;
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-size: 1.32rem;
   font-weight: 800;
@@ -1276,7 +1296,7 @@ a {
   border: 1px solid rgba(16, 17, 20, 0.55);
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.24);
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   line-height: 1.35;
@@ -1328,7 +1348,7 @@ a {
 .skill-row.is-active {
   border-color: var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .skill-row__top {
@@ -1355,7 +1375,7 @@ a {
 }
 
 .skill-row.is-active .skill-row__name i {
-  box-shadow: 0 0 0 1px #fff;
+  box-shadow: 0 0 0 1px var(--paper);
 }
 
 .skill-row__value {
@@ -1374,7 +1394,7 @@ a {
 }
 
 .skill-row.is-active .skill-row__track {
-  background: rgba(238, 240, 244, 0.22);
+  background: rgba(16, 17, 20, 0.22);
 }
 
 .skill-row__fill {
@@ -1388,10 +1408,10 @@ a {
   gap: 12px;
   margin-top: auto;
   padding: 14px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   border-radius: 6px;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .advice__icon {
@@ -1401,7 +1421,7 @@ a {
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  background: var(--ink);
+  background: var(--on-accent);
   color: var(--lime);
 }
 
@@ -1441,7 +1461,7 @@ a {
 }
 
 .chart-card {
-  box-shadow: 5px 5px 0 var(--blue);
+  box-shadow: 5px 5px 0 var(--offset-blue);
 }
 
 .chart-summary {
@@ -1490,7 +1510,7 @@ a {
 }
 
 .trend-chart__grid {
-  stroke: rgba(16, 17, 20, 0.13);
+  stroke: rgba(246, 241, 244, 0.13);
   stroke-width: 1;
 }
 
@@ -1509,7 +1529,7 @@ a {
 }
 
 .trend-chart__average {
-  stroke: rgba(16, 17, 20, 0.38);
+  stroke: rgba(246, 241, 244, 0.38);
   stroke-width: 1.2;
   stroke-dasharray: 4 5;
 }
@@ -1529,14 +1549,14 @@ a {
 }
 
 .trend-chart__cursor {
-  stroke: rgba(16, 17, 20, 0.34);
+  stroke: rgba(246, 241, 244, 0.34);
   stroke-width: 1;
   stroke-dasharray: 3 4;
 }
 
 .trend-chart__active-halo {
-  fill: rgba(255, 61, 138, 0.2);
-  stroke: rgba(216, 27, 96, 0.45);
+  fill: rgba(244, 114, 182, 0.22);
+  stroke: rgba(244, 114, 182, 0.5);
   stroke-width: 1;
 }
 
@@ -1681,7 +1701,7 @@ a {
 .grade-legend__dot {
   width: 9px;
   height: 9px;
-  border: 1px solid rgba(16, 17, 20, 0.55);
+  border: 1px solid rgba(246, 241, 244, 0.35);
 }
 
 .grade-legend__grade {
@@ -1853,7 +1873,7 @@ a {
 }
 
 .plays-table tbody tr:hover {
-  background: #f6f7f9;
+  background: var(--card);
 }
 
 .plays-table tbody tr:last-child td {
@@ -1956,31 +1976,31 @@ a {
 .mod-chip--speed {
   border-color: var(--pink-ink);
   background: var(--pink-soft);
-  color: #9c124b;
+  color: var(--pink-ink);
 }
 
 .mod-chip--reading {
-  border-color: #5532bd;
-  background: #ebe6ff;
-  color: #4c2cab;
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
 }
 
 .mod-chip--difficulty {
-  border-color: #8a4e00;
-  background: #fff0d2;
-  color: #7a4400;
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--amber);
 }
 
 .mod-chip--easy {
-  border-color: #006b5d;
-  background: #dff5ef;
-  color: #005e52;
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
 }
 
 .mod-chip--other {
-  border-color: #4d6b00;
-  background: #eff8d3;
-  color: #405a00;
+  border-color: var(--lime);
+  background: var(--lime-soft);
+  color: var(--lime);
 }
 
 .mod-none {
@@ -2008,7 +2028,7 @@ a {
   padding: 0 5px;
   border: 1.5px solid currentColor;
   border-radius: 3px;
-  background: #fff;
+  background: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 600;
@@ -2151,10 +2171,10 @@ a {
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   border-radius: 4px;
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .empty-panel h3 {
@@ -2189,7 +2209,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--offset);
 }
 
 .formula {
@@ -2424,16 +2444,16 @@ a {
 
 .site-footer .brand svg {
   border-radius: 7px;
-  box-shadow: 0 0 0 1.5px rgba(238, 240, 244, 0.35);
+  box-shadow: 0 0 0 1.5px rgba(16, 17, 20, 0.35);
 }
 
 .site-footer .brand__name span {
-  color: var(--pink);
+  color: var(--pink-deep);
 }
 
 .site-footer__brand p {
   margin-top: 9px;
-  color: rgba(238, 240, 244, 0.68);
+  color: rgba(16, 17, 20, 0.68);
   font-size: 0.84rem;
 }
 
@@ -2442,7 +2462,7 @@ a {
   flex-direction: column;
   gap: 7px;
   max-width: 570px;
-  color: rgba(238, 240, 244, 0.64);
+  color: rgba(16, 17, 20, 0.64);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   line-height: 1.65;
@@ -2457,7 +2477,7 @@ a {
 }
 
 .site-footer__meta a:hover {
-  color: var(--pink);
+  color: var(--pink-deep);
 }
 
 /* Loading and fallback */
@@ -2471,7 +2491,7 @@ a {
 .skeleton {
   border: 1.5px solid var(--line);
   border-radius: 10px;
-  background: linear-gradient(90deg, #dfe2ea 25%, #f5f6f8 37%, #dfe2ea 63%);
+  background: linear-gradient(90deg, #1c1c22 25%, #26262e 37%, #1c1c22 63%);
   background-size: 400% 100%;
   animation: shimmer 1.6s linear infinite;
 }
@@ -2542,10 +2562,10 @@ a {
   place-items: center;
   width: 54px;
   height: 54px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-accent);
   border-radius: 4px;
   background: var(--pink);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .report-fallback h2 {
@@ -2585,7 +2605,7 @@ a {
   padding: 11px 16px;
   border: 1.5px solid var(--ink);
   border-radius: 4px;
-  background: var(--ink);
+  background: var(--paper);
   color: var(--lime);
   box-shadow: 4px 4px 0 var(--pink);
   font-family: var(--font-mono);
@@ -2791,7 +2811,7 @@ a {
 
   .player-card {
     border-radius: 8px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--offset);
   }
 
   .player-card::before,
@@ -2869,7 +2889,7 @@ a {
 
   .radar-panel {
     padding-inline: 8px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--offset);
   }
 
   .radar-panel .panel-head,
@@ -2906,7 +2926,7 @@ a {
   }
 
   .chart-card {
-    box-shadow: 4px 4px 0 var(--blue);
+    box-shadow: 4px 4px 0 var(--offset-blue);
   }
 
   .chart-summary {
@@ -2991,7 +3011,7 @@ a {
   }
 
   .method-card {
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--offset);
   }
 
   .faq-item summary {
