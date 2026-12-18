@@ -1,4 +1,4 @@
-# DroidLens
+# droid-skills
 
 An unofficial skill report for [osu!droid](https://new.osudroid.moe/) profiles. The site loads a public player profile, scores six skill axes, draws a radar, an accuracy trend, and a grade donut, lists the top 50 plays, and explains the method.
 
@@ -51,15 +51,15 @@ The site uses the [osu!droid Public API 2.3.0](https://new.osudroid.moe/api2/doc
 | Avatar | `/avatar/userid/{userId}?size=256` |
 | Banner | `/banner/userid/{userId}?v={BannerHash}` |
 
-The API needs no key and allows CORS, so the browser calls it directly. DroidLens does not use `score-search` because the profile already includes `Top50Plays` and `Last50Scores`. Rank and stats come from those fields unchanged.
+The API needs no key and allows CORS, so the browser calls it directly. droid-skills does not use `score-search` because the profile already includes `Top50Plays` and `Last50Scores`. Rank and stats come from those fields unchanged.
 
 The demo profile `floemiauwu` is a real public snapshot from December 18, 2026, stored in `src/data/demoProfile.json`. It lets the site show charts and work offline on first load. Refresh loads live data.
 
-Cache keys use `droidlens:profile:<lowercase query>` and expire after 15 minutes. If storage is full or blocked, the site keeps working without a cache.
+Cache keys use `droid-skills:profile:<lowercase query>` and expire after 15 minutes. If storage is full or blocked, the site keeps working without a cache.
 
 ## How the index works
 
-The public API does not return beatmap stars, BPM, or length. DroidLens is an estimate from the data that is available, not an official rating and not a replay analysis.
+The public API does not return beatmap stars, BPM, or length. droid-skills is an estimate from the data that is available, not an official rating and not a replay analysis.
 
 1. Base: `base = 100 × (1 − e^−(OverallPP / 3200)^0.72)`.
 2. Up to 25 top plays with PP are used. Each lower play is weighted by 0.94 per rank.
@@ -120,7 +120,7 @@ public/                   favicon, robots.txt, .nojekyll
 
 ## Limits and disclaimer
 
-DroidLens is a fan project. It is not affiliated with osu!droid, osu!, or ppy Pty Ltd. Names and logos belong to their owners. Skill scores describe play habits from public data. They do not replace the official profile, PP, or a replay review.
+droid-skills is a fan project. It is not affiliated with osu!droid, osu!, or ppy Pty Ltd. Names and logos belong to their owners. Skill scores describe play habits from public data. They do not replace the official profile, PP, or a replay review.
 
 ## Third-party assets
 
