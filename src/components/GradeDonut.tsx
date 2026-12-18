@@ -72,7 +72,7 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
               cy={CENTER}
               r={RADIUS}
               fill="none"
-              stroke="rgba(16, 17, 20, 0.09)"
+              stroke="#18181f"
               strokeWidth={STROKE}
             />
             {arcs.map(({ segment, dashOffset, length }) => (
