@@ -1,9 +1,9 @@
 {
-  "name": "droidlens",
+  "name": "droid-skills",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "DroidLens: an unofficial osu!droid skill report with six axes, charts, and the top 50 plays.",
+  "description": "droid-skills: an unofficial osu!droid skill report with six axes, charts, and the top 50 plays.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
