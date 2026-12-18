@@ -19,7 +19,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'aim',
     label: 'Aim',
     shortLabel: 'Aim',
-    color: '#d81b60',
+    color: '#f472b6',
     description:
       'How cleanly you hit targets. Built from overall PP, accuracy in your top plays, and small bonuses for HR and HD.',
     archetype: 'Sharpshooter',
@@ -31,7 +31,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'speed',
     label: 'Speed',
     shortLabel: 'Speed',
-    color: '#1849ff',
+    color: '#7aa2ff',
     description:
       'How often your best plays use a faster clock: DT, NC, or CS with a rate above 1. Slower mods and EZ pull this score down.',
     archetype: 'Sprinter',
@@ -43,7 +43,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'stamina',
     label: 'Stamina',
     shortLabel: 'Stamina',
-    color: '#9a5b00',
+    color: '#fbbf24',
     description:
       'How well you finish a map. Based on the share of top plays with no misses and how much combo you keep.',
     archetype: 'Marathoner',
@@ -55,7 +55,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'reading',
     label: 'Reading',
     shortLabel: 'Reading',
-    color: '#6a43d8',
+    color: '#c4b5fd',
     description:
       'How well you read patterns. HD, HR, and higher rates add to it; EZ lowers it because the notes get easier to see.',
     archetype: 'Pathfinder',
@@ -67,7 +67,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'precision',
     label: 'Precision',
     shortLabel: 'Precision',
-    color: '#3f7a00',
+    color: '#5eead4',
     description:
       'Weighted accuracy across your top 25 plays and how often you miss. EZ lowers the score a little because it makes notes bigger.',
     archetype: 'Marksman',
@@ -79,7 +79,7 @@ export const SKILL_META: readonly SkillMeta[] = [
     key: 'consistency',
     label: 'Consistency',
     shortLabel: 'Consistency',
-    color: '#c2410c',
+    color: '#fb923c',
     description:
       'How even your results are: the spread of accuracy across top plays and the share of scores with no misses.',
     archetype: 'Metronome',
