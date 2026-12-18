@@ -27,12 +27,12 @@ interface PlayRow {
 const DEFAULT_VISIBLE = 10;
 
 const FAMILY_COLORS: Record<ModFamily, string> = {
-  speed: '#d81b60',
-  reading: '#6a43d8',
-  difficulty: '#a15c00',
-  easy: '#00806f',
-  other: '#4d6b00',
-  none: '#737887',
+  speed: '#f9a8d4',
+  reading: '#7aa2ff',
+  difficulty: '#fbbf24',
+  easy: '#5eead4',
+  other: '#d9f99d',
+  none: '#8b8490',
 };
 
 function toRow(play: DroidScore, index: number): PlayRow {
