@@ -53,7 +53,7 @@ describe('App', () => {
     expect(screen.getByLabelText('osu!droid username or ID')).toHaveValue('Rian8337');
     expect(window.location.search).toBe('?player=Rian8337');
     expect(screen.getByText(/^Live API/)).toBeInTheDocument();
-    expect(window.localStorage.getItem('droidlens:profile:rian8337')).toContain('Rian8337');
+    expect(window.localStorage.getItem('droid-skills:profile:rian8337')).toContain('Rian8337');
   });
 
   it('searches by numeric ID through the profile-uid endpoint', async () => {

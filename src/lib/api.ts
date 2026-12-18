@@ -196,7 +196,9 @@ interface CachedProfile {
   profile: DroidProfile;
 }
 
-const CACHE_PREFIX = 'droidlens:profile:';
+// The prefix doubles as the namespace so a shared localStorage never collides
+// with other tabs or tools writing their own keys.
+const CACHE_PREFIX = 'droid-skills:profile:';
 
 function getStorage(storage?: Storage): Storage | null {
   if (storage) return storage;

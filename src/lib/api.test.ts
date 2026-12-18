@@ -184,14 +184,14 @@ describe('profile cache', () => {
   });
 
   it('ignores corrupt entries and entries from the future', () => {
-    window.localStorage.setItem('droidlens:profile:broken', '{not json');
+    window.localStorage.setItem('droid-skills:profile:broken', '{not json');
     expect(readCachedProfile('broken')).toBeNull();
 
     writeCachedProfile('future', makeProfile({ Username: 'Future' }), 2_000_000);
     expect(readCachedProfile('future', 1_000_000)).toBeNull();
   });
 
-  it('clears only DroidLens cache keys', () => {
+  it('clears only droid-skills cache keys', () => {
     window.localStorage.setItem('other-app', 'keep');
     writeCachedProfile('one', makeProfile({ UserId: 1 }), 1000);
     writeCachedProfile('two', makeProfile({ UserId: 2 }), 1000);
