@@ -220,8 +220,10 @@ export function TrendChart({ points }: TrendChartProps) {
               );
             })}
 
-            {areaPath ? <path d={areaPath} fill="url(#trend-area)" /> : null}
-            {points.length > 1 ? <path d={linePath} className="trend-chart__line" /> : null}
+            {areaPath ? <path d={areaPath} fill="url(#trend-area)" className="trend-chart__area" /> : null}
+            {points.length > 1 ? (
+              <path d={linePath} pathLength={1} className="trend-chart__line" />
+            ) : null}
 
             {points.length <= 25
               ? points.map((point, index) => (

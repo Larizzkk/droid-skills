@@ -75,7 +75,7 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
               stroke="#18181f"
               strokeWidth={STROKE}
             />
-            {arcs.map(({ segment, dashOffset, length }) => (
+            {arcs.map(({ segment, dashOffset, length }, index) => (
               <circle
                 key={segment.grade}
                 cx={CENTER}
@@ -87,6 +87,8 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
                 strokeDasharray={`${length} ${CIRCUMFERENCE - length}`}
                 strokeDashoffset={dashOffset}
                 transform={`rotate(-90 ${CENTER} ${CENTER})`}
+                className="donut-chart__arc"
+                style={{ animationDelay: `${index * 90}ms` }}
               >
                 <title>
                   {segment.grade}: {segment.count}
