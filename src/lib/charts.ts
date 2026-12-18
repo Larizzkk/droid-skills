@@ -39,17 +39,17 @@ export interface ModUsageSummary {
 
 const GRADE_ORDER = ['XH', 'X', 'SH', 'S', 'A', 'B', 'C', 'D'];
 const GRADE_COLORS: Record<string, string> = {
-  XH: '#1849ff',
-  X: '#1849ff',
-  SH: '#00806f',
-  S: '#00806f',
-  A: '#d81b60',
-  B: '#a15c00',
-  C: '#6a43d8',
-  D: '#c2410c',
+  XH: '#7aa2ff',
+  X: '#7aa2ff',
+  SH: '#5eead4',
+  S: '#5eead4',
+  A: '#f472b6',
+  B: '#fbbf24',
+  C: '#c4b5fd',
+  D: '#fb923c',
 };
 
-export const OTHER_GRADE_COLOR = '#737887';
+export const OTHER_GRADE_COLOR = '#8b8490';
 
 export function normalizeGrade(grade: string | null | undefined): string {
   const value = (grade ?? '').trim().toUpperCase();

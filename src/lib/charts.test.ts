@@ -48,7 +48,7 @@ describe('grades', () => {
     expect(normalizeGrade('SSH')).toBe('XH');
     expect(normalizeGrade(' s ')).toBe('S');
     expect(normalizeGrade(null)).toBe('D');
-    expect(gradeColor('S')).toBe('#00806f');
+    expect(gradeColor('S')).toBe('#5eead4');
     expect(gradeColor('unknown')).toBe(OTHER_GRADE_COLOR);
   });
 
