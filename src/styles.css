@@ -231,7 +231,7 @@ a {
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: color 0.16s ease;
+  transition: color 0.16s ease, transform 0.12s ease;
 }
 
 .site-nav a::after {
@@ -715,7 +715,11 @@ a {
   font-family: var(--font-mono);
   font-size: 0.73rem;
   font-weight: 500;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
 }
 
 .sample-chip:hover:not(:disabled),
@@ -1343,7 +1347,11 @@ a {
   color: var(--ink-soft);
   text-align: left;
   touch-action: manipulation;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
 }
 
 .skill-row:hover {
@@ -2697,7 +2705,8 @@ a {
     transition:
       background-color 0.16s ease,
       border-color 0.16s ease,
-      color 0.16s ease;
+      color 0.16s ease,
+      transform 0.12s ease;
   }
 
   .site-nav a::after {
@@ -3133,6 +3142,151 @@ a {
   }
 }
 
+/* Motion ------------------------------------------------------------------
+   Everything here is opt-in per element: sections only hide themselves once
+   App.tsx marks the document with .js-motion, which it does only when an
+   IntersectionObserver exists and the visitor has not asked for reduced
+   motion. That way no-JS and reduced-motion renders stay fully visible. */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes report-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes arc-in {
+  from {
+    opacity: 0;
+    stroke-width: 6;
+  }
+  to {
+    opacity: 1;
+    stroke-width: 24;
+  }
+}
+
+.js-motion .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.65s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+/* Switching players remounts .report, so the new card slides in over the old. */
+.report {
+  animation: report-in 0.4s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+/* Skill and mod bars grow from the left once their card is on screen. */
+.skill-row__fill,
+.mod-usage__fill {
+  transform-origin: left center;
+  animation: bar-fill 0.7s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.skill-list .skill-row:nth-child(1) .skill-row__fill {
+  animation-delay: 80ms;
+}
+.skill-list .skill-row:nth-child(2) .skill-row__fill {
+  animation-delay: 140ms;
+}
+.skill-list .skill-row:nth-child(3) .skill-row__fill {
+  animation-delay: 200ms;
+}
+.skill-list .skill-row:nth-child(4) .skill-row__fill {
+  animation-delay: 260ms;
+}
+.skill-list .skill-row:nth-child(5) .skill-row__fill {
+  animation-delay: 320ms;
+}
+.skill-list .skill-row:nth-child(6) .skill-row__fill {
+  animation-delay: 380ms;
+}
+
+.mod-usage__fill {
+  animation-delay: 150ms;
+}
+
+/* The trend line draws itself, then the area and points catch up. */
+.trend-chart__area {
+  animation: fade-in 0.6s ease 0.35s both;
+}
+
+.trend-chart__line {
+  stroke-dasharray: 1;
+  animation: line-draw 1.1s ease 0.15s both;
+}
+
+.trend-chart__point {
+  animation: fade-in 0.35s ease 0.7s both;
+}
+
+.donut-chart__arc {
+  animation: arc-in 0.5s ease both;
+}
+
+.radar__shape {
+  animation: fade-in 0.6s ease 0.2s both;
+}
+
+/* Press feedback for the controls people tap most. */
+.site-nav a:active,
+.sample-chip:active:not(:disabled),
+.skill-row:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3142,8 +3296,10 @@ a {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 
