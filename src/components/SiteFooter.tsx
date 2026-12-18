@@ -5,10 +5,10 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__brand">
-          <a className="brand" href="#top" aria-label="DroidLens, back to top">
+          <a className="brand" href="#top" aria-label="droid-skills, back to top">
             <LogoMark size={30} />
             <span className="brand__name">
-              Droid<span>Lens</span>
+              droid-<span>skills</span>
             </span>
           </a>
           <p>A plain-language skill report for osu!droid players.</p>

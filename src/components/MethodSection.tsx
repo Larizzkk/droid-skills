@@ -8,7 +8,7 @@ export function MethodSection() {
         <div className="section-head">
           <h2 id="method-title">How the index works</h2>
           <p>
-            DroidLens is an independent fan tool. It reads the public osu!droid API 2.3.0 and is not
+            droid-skills is an independent fan tool. It reads the public osu!droid API 2.3.0 and is not
             affiliated with the game's developers.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function MethodSection() {
           <details className="faq-item" open>
             <summary>Is this an official rating?</summary>
             <p>
-              No. DroidLens is a fan tool. The index does not affect the game, PP, or your official
+              No. droid-skills is a fan tool. The index does not affect the game, PP, or your official
               profile. It puts six habits on one radar so you can compare them at a glance.
             </p>
           </details>
@@ -104,7 +104,7 @@ export function MethodSection() {
             <p>
               Your browser requests the profile from new.osudroid.moe. A successful response stays
               in localStorage for 15 minutes so a repeated search does not send another request.
-              DroidLens has no backend of its own.
+              droid-skills has no backend of its own.
             </p>
           </details>
 

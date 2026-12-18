@@ -220,7 +220,7 @@ export default function App() {
     url.searchParams.set('player', report.profile.Username);
     url.hash = '';
     const shareUrl = url.toString();
-    const title = `DroidLens: ${report.profile.Username}`;
+    const title = `droid-skills: ${report.profile.Username}`;
     const text = `Skill report for ${report.profile.Username} on osu!droid`;
 
     if (typeof navigator.share === 'function') {

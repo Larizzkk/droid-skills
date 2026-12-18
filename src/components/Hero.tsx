@@ -31,7 +31,7 @@ export function Hero({ query, onQueryChange, onSubmit, isLoading, error }: HeroP
             <span className="hero__line">of.</span>
           </h1>
           <p className="hero__lead">
-            DroidLens reads your public osu!droid profile and turns it into a six-axis skill report.
+            droid-skills reads your public osu!droid profile and turns it into a six-axis skill report.
             See your strongest habits, your weak spots, and the plays behind them.
           </p>
           <ul className="hero__facts" aria-label="Report details">

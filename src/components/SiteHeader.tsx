@@ -11,10 +11,10 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <a className="brand" href="#top" aria-label="DroidLens, back to top">
+        <a className="brand" href="#top" aria-label="droid-skills, back to top">
           <LogoMark size={34} />
           <span className="brand__name">
-            Droid<span>Lens</span>
+            droid-<span>skills</span>
           </span>
         </a>
 
