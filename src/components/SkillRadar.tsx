@@ -134,7 +134,7 @@ export function SkillRadar({ skills, activeKey, onActivate }: SkillRadarProps) {
                 onPointerEnter={() => onActivate(skill.key)}
                 onKeyDown={(event) => handleKeyDown(event, skill.key)}
               >
-                <circle r="20" className="radar__hit" />
+                <circle r="47" className="radar__hit" />
                 <circle r="14" className="radar__halo" style={{ stroke: skill.color }} />
                 <circle
                   r={active ? 7.5 : 5}

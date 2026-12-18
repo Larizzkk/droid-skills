@@ -2312,6 +2312,7 @@ a {
 }
 
 .formula-details summary {
+  min-height: 44px;
   padding: 11px 14px;
   color: var(--ink);
   font-family: var(--font-mono);
@@ -2381,6 +2382,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   width: fit-content;
   border-radius: 3px;
   color: var(--pink-ink);
