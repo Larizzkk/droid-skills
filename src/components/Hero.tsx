@@ -45,7 +45,7 @@ export function Hero({ query, onQueryChange, onSubmit, isLoading, error }: HeroP
           </ul>
         </div>
 
-        <div className="hero__search">
+        <div className="hero__search" id="search">
           <SearchCard
             query={query}
             onQueryChange={onQueryChange}

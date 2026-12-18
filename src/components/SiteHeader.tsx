@@ -1,4 +1,4 @@
-import { LogoMark } from './Icons';
+import { LogoMark, SearchIcon } from './Icons';
 
 const NAV_ITEMS = [
   { href: '#skills', label: 'Skills' },
@@ -26,8 +26,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a className="site-header__mobile-link" href="#method">
-          How it works
+        {/* On phones the nav drops to its own scrolling row, so the header keeps
+            one slot for jumping straight back to the search console. */}
+        <a className="site-header__search" href="#search">
+          <SearchIcon size={16} />
+          Search
         </a>
       </div>
     </header>
