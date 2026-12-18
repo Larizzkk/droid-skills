@@ -34,11 +34,11 @@ export function LogoMark({ size = 34 }: { size?: number }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="36" height="36" rx="7" fill="#101114" />
-      <circle cx="17" cy="19" r="11" fill="#ff3d8a" />
-      <circle cx="17" cy="19" r="6" fill="#eef0f4" />
-      <circle cx="17" cy="19" r="2.6" fill="#101114" />
-      <rect x="25" y="5" width="7" height="7" fill="#c7f53f" />
+      <rect width="36" height="36" rx="7" fill="#09090b" />
+      <circle cx="17" cy="19" r="11" fill="#f472b6" />
+      <circle cx="17" cy="19" r="6" fill="#f6f1f4" />
+      <circle cx="17" cy="19" r="2.6" fill="#09090b" />
+      <rect x="25" y="5" width="7" height="7" fill="#d9f99d" />
     </svg>
   );
 }
