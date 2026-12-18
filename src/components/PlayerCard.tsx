@@ -142,7 +142,7 @@ export function PlayerCard({
 
   return (
     <article
-      className={`player-card${hasBanner ? ' player-card--banner' : ''}`}
+      className={`player-card reveal${hasBanner ? ' player-card--banner' : ''}`}
       aria-labelledby="player-name"
     >
       {hasBanner && bannerUrl ? (

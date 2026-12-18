@@ -14,7 +14,7 @@ export function SkillsSection({ analysis }: SkillsSectionProps) {
   const topPlayCount = 50;
 
   return (
-    <section id="skills" className="section" aria-labelledby="skills-title">
+    <section id="skills" className="section reveal" aria-labelledby="skills-title">
       <div className="section-head">
         <h2 id="skills-title">Skill profile</h2>
         <p>

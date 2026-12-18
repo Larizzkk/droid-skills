@@ -90,7 +90,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
   const hiddenCount = Math.max(0, rows.length - DEFAULT_VISIBLE);
 
   return (
-    <section id="plays" className="section" aria-labelledby="plays-title">
+    <section id="plays" className="section reveal" aria-labelledby="plays-title">
       <div className="section-head">
         <h2 id="plays-title">What builds the top 50</h2>
         <p>

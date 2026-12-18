@@ -3,7 +3,7 @@ import { ExternalLinkIcon, InfoIcon } from './Icons';
 
 export function MethodSection() {
   return (
-    <section id="method" className="section section--method" aria-labelledby="method-title">
+    <section id="method" className="section section--method reveal" aria-labelledby="method-title">
       <div className="container">
         <div className="section-head">
           <h2 id="method-title">How the index works</h2>

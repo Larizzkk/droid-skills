@@ -274,8 +274,40 @@ export default function App() {
     ? `${report.profile.UserId}-${report.source === 'demo' ? 'demo' : report.loadedAt}`
     : 'none';
 
+  // Sections start hidden only when we can actually un-hide them again, so a
+  // missing IntersectionObserver or a reduced-motion preference never leaves
+  // content invisible.
+  const motionReady = useMemo(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.IntersectionObserver === 'function' &&
+      !prefersReducedMotion(),
+    [],
+  );
+
+  useEffect(() => {
+    if (!motionReady) return;
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    if (nodes.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+    );
+    nodes.forEach((node) => observer.observe(node));
+
+    // A new report remounts its sections, so they need watching again.
+    return () => observer.disconnect();
+  }, [motionReady, reportKey]);
+
   return (
-    <div className="app">
+    <div className={`app${motionReady ? ' js-motion' : ''}`}>
       <a className="skip-link" href="#report">
         Skip to report
       </a>

@@ -13,7 +13,7 @@ export function FormSection({ profile }: FormSectionProps) {
   const top5Share = getPpConcentration(profile.Top50Plays, 5);
 
   return (
-    <section id="form" className="section" aria-labelledby="form-title">
+    <section id="form" className="section reveal" aria-labelledby="form-title">
       <div className="section-head">
         <h2 id="form-title">Recent form</h2>
         <p>
