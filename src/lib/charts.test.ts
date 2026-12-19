@@ -7,6 +7,7 @@ import {
   getModUsage,
   getPpConcentration,
   gradeColor,
+  niceDomain,
   normalizeGrade,
   parseMapTitle,
 } from './charts';
@@ -62,6 +63,25 @@ describe('grades', () => {
     expect(breakdown.find((segment) => segment.grade === 'S')).toMatchObject({ count: 3, share: 0.5 });
     expect(breakdown.reduce((sum, segment) => sum + segment.share, 0)).toBeCloseTo(1);
     expect(getGradeBreakdown([])).toEqual([]);
+  });
+});
+
+describe('niceDomain', () => {
+  it('falls back to a readable window when there is no data', () => {
+    expect(niceDomain([])).toEqual({ min: 0.8, max: 1 });
+  });
+
+  it('keeps a four-point floor under a tight spread', () => {
+    const domain = niceDomain([0.95, 0.955]);
+
+    expect(domain.min).toBeLessThanOrEqual(0.95);
+    expect(domain.max).toBeGreaterThanOrEqual(0.955);
+    expect(domain.max - domain.min).toBeCloseTo(0.04, 5);
+  });
+
+  it('stays inside the 0..1 accuracy range', () => {
+    expect(niceDomain([0.01, 0.99])).toEqual({ min: 0, max: 1 });
+    expect(niceDomain([0])).toEqual({ min: 0, max: 0.04 });
   });
 });
 

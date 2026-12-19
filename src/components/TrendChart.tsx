@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import type { AccuracyPoint } from '../lib/charts';
+import { niceDomain, type AccuracyPoint } from '../lib/charts';
 import { formatDate, formatDecimal, formatPercent } from '../lib/format';
 import { clamp } from '../lib/skills';
 
@@ -13,27 +13,6 @@ const VIEW_H = 310;
 const MARGIN = { top: 20, right: 16, bottom: 36, left: 58 };
 const PLOT_W = VIEW_W - MARGIN.left - MARGIN.right;
 const PLOT_H = VIEW_H - MARGIN.top - MARGIN.bottom;
-
-function niceDomain(values: number[]): { min: number; max: number } {
-  if (values.length === 0) return { min: 0.8, max: 1 };
-  const low = Math.min(...values);
-  const high = Math.max(...values);
-  const pad = Math.max(0.0125, (high - low) * 0.2);
-  let min = Math.max(0, Math.floor((low - pad) * 100) / 100);
-  let max = Math.min(1, Math.ceil((high + pad) * 100) / 100);
-
-  if (max - min < 0.04) {
-    const middle = (max + min) / 2;
-    min = Math.max(0, middle - 0.02);
-    max = Math.min(1, middle + 0.02);
-    if (max - min < 0.04) {
-      if (min === 0) max = 0.04;
-      else min = Math.max(0, max - 0.04);
-    }
-  }
-
-  return { min, max };
-}
 
 export function TrendChart({ points }: TrendChartProps) {
   const [pickedIndex, setPickedIndex] = useState<number | null>(null);

@@ -111,6 +111,32 @@ export function parseMapTitle(filename: string): MapTitle {
   };
 }
 
+/**
+ * Picks the 0..1 window the accuracy axis runs across. A tight spread of
+ * values would otherwise draw a flat line, so the window always covers at
+ * least four percentage points and keeps a little padding around the data.
+ */
+export function niceDomain(values: number[]): { min: number; max: number } {
+  if (values.length === 0) return { min: 0.8, max: 1 };
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const pad = Math.max(0.0125, (high - low) * 0.2);
+  let min = Math.max(0, Math.floor((low - pad) * 100) / 100);
+  let max = Math.min(1, Math.ceil((high + pad) * 100) / 100);
+
+  if (max - min < 0.04) {
+    const middle = (max + min) / 2;
+    min = Math.max(0, middle - 0.02);
+    max = Math.min(1, middle + 0.02);
+    if (max - min < 0.04) {
+      if (min === 0) max = 0.04;
+      else min = Math.max(0, max - 0.04);
+    }
+  }
+
+  return { min, max };
+}
+
 export function getAccuracyTrend(scores: DroidScore[], limit = 50): AccuracyPoint[] {
   const chronological = [...(scores ?? [])]
     .filter((score) => Number.isFinite(score?.MapAccuracy) && score.MapAccuracy > 0)
