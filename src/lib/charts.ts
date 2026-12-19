@@ -1,5 +1,5 @@
 import type { DroidScore } from '../types/osudroid';
-import { getModSummary, normalizeMods } from './mods';
+import { getModSummary, normalizeMods, type ModFamily } from './mods';
 import { clamp, normalizeAccuracy } from './skills';
 
 export interface AccuracyPoint {
@@ -50,6 +50,19 @@ const GRADE_COLORS: Record<string, string> = {
 };
 
 export const OTHER_GRADE_COLOR = '#8b8490';
+
+/**
+ * One tint per mod family, tuned to stay readable on the dark cards. Shared so
+ * the top-50 list and the activity panel never disagree about a family's colour.
+ */
+export const FAMILY_COLORS: Record<ModFamily, string> = {
+  speed: '#f9a8d4',
+  reading: '#7aa2ff',
+  difficulty: '#fbbf24',
+  easy: '#5eead4',
+  other: '#d9f99d',
+  none: '#8b8490',
+};
 
 export function normalizeGrade(grade: string | null | undefined): string {
   const value = (grade ?? '').trim().toUpperCase();

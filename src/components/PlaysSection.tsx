@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { DroidProfile, DroidScore } from '../types/osudroid';
-import { getModUsage, gradeColor, normalizeGrade, parseMapTitle } from '../lib/charts';
-import { getChipFamily, getModSummary, type ModFamily, type ModSummary } from '../lib/mods';
+import { FAMILY_COLORS, getModUsage, gradeColor, normalizeGrade, parseMapTitle } from '../lib/charts';
+import { getChipFamily, getModSummary, type ModSummary } from '../lib/mods';
 import { normalizeAccuracy } from '../lib/skills';
 import { formatDate, formatDecimal, formatNumber, formatPercent } from '../lib/format';
 import { ChevronDownIcon, InfoIcon } from './Icons';
@@ -25,15 +25,6 @@ interface PlayRow {
 }
 
 const DEFAULT_VISIBLE = 10;
-
-const FAMILY_COLORS: Record<ModFamily, string> = {
-  speed: '#f9a8d4',
-  reading: '#7aa2ff',
-  difficulty: '#fbbf24',
-  easy: '#5eead4',
-  other: '#d9f99d',
-  none: '#8b8490',
-};
 
 function toRow(play: DroidScore, index: number): PlayRow {
   const parsed = parseMapTitle(play.Filename);
