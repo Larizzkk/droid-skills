@@ -1,105 +1,22 @@
 import { useState } from 'react';
-import type { DroidProfile, DroidScore } from '../types/osudroid';
-import { FAMILY_COLORS, getModUsage, gradeColor, normalizeGrade, parseMapTitle } from '../lib/charts';
+import type { DroidProfile } from '../types/osudroid';
+import { FAMILY_COLORS, getModUsage } from '../lib/charts';
+import { getChipFamily } from '../lib/mods';
 import {
-  getChipFamily,
-  getModFamily,
-  getModSummary,
-  normalizeMods,
-  type ModFamily,
-  type ModSummary,
-} from '../lib/mods';
-import { normalizeAccuracy } from '../lib/skills';
+  DEFAULT_VISIBLE,
+  FAMILY_OPTIONS,
+  SORT_OPTIONS,
+  buildRows,
+  listLabel,
+  sortLabel,
+  type FamilyFilter,
+  type SortKey,
+} from '../lib/playFilters';
 import { formatDate, formatDecimal, formatNumber, formatPercent } from '../lib/format';
 import { ChevronDownIcon, InfoIcon } from './Icons';
 
 interface PlaysSectionProps {
   profile: DroidProfile;
-}
-
-interface PlayRow {
-  play: DroidScore;
-  index: number;
-  artist: string;
-  title: string;
-  mapper: string;
-  difficulty: string;
-  mods: ModSummary;
-  accuracy: number;
-  pp: number;
-  grade: string;
-  gradeColor: string;
-}
-
-const DEFAULT_VISIBLE = 10;
-
-type SortKey = 'pp' | 'accuracy' | 'combo' | 'date';
-
-type FamilyFilter = ModFamily | 'all';
-
-const SORT_OPTIONS: { key: SortKey; label: string }[] = [
-  { key: 'pp', label: 'PP' },
-  { key: 'accuracy', label: 'Accuracy' },
-  { key: 'combo', label: 'Combo' },
-  { key: 'date', label: 'Date' },
-];
-
-const FAMILY_OPTIONS: { key: FamilyFilter; label: string }[] = [
-  { key: 'all', label: 'All mods' },
-  { key: 'speed', label: 'Speed' },
-  { key: 'reading', label: 'Reading' },
-  { key: 'difficulty', label: 'Difficulty' },
-  { key: 'easy', label: 'Easy' },
-  { key: 'other', label: 'Other' },
-  { key: 'none', label: 'No mods' },
-];
-
-function sortLabel(key: SortKey): string {
-  return SORT_OPTIONS.find((option) => option.key === key)?.label ?? 'PP';
-}
-
-function toRow(play: DroidScore): PlayRow {
-  const parsed = parseMapTitle(play.Filename);
-  const grade = normalizeGrade(play.MapRank);
-
-  return {
-    play,
-    index: 0,
-    artist: parsed.artist,
-    title: parsed.title,
-    mapper: parsed.mapper,
-    difficulty: parsed.difficulty,
-    mods: getModSummary(play),
-    accuracy: normalizeAccuracy(play.MapAccuracy),
-    pp: Number.isFinite(play.MapPP) ? play.MapPP : 0,
-    grade,
-    gradeColor: gradeColor(grade),
-  };
-}
-
-function rowTime(row: PlayRow): number {
-  const time = Date.parse(row.play.PlayedDate ?? '');
-  return Number.isFinite(time) ? time : 0;
-}
-
-function compareRows(first: PlayRow, second: PlayRow, sort: SortKey): number {
-  switch (sort) {
-    case 'accuracy':
-      return second.accuracy - first.accuracy;
-    case 'combo':
-      return (second.play.MapCombo ?? 0) - (first.play.MapCombo ?? 0);
-    case 'date':
-      return rowTime(second) - rowTime(first);
-    default:
-      return second.pp - first.pp;
-  }
-}
-
-function matchesFamily(row: PlayRow, family: FamilyFilter): boolean {
-  if (family === 'all') return true;
-  const mods = normalizeMods(row.play.Mods);
-  if (family === 'none') return mods.length === 0;
-  return mods.some((mod) => getModFamily(mod) === family);
 }
 
 function ModChips({ chips }: { chips: string[] }) {
@@ -134,23 +51,11 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
   const plays = [...profile.Top50Plays].sort(
     (first, second) => (second.MapPP ?? 0) - (first.MapPP ?? 0),
   );
-  // The rank shown on each row is its place in the current view, so renumbering
-  // happens after the filter and the sort have settled.
-  const rows = plays
-    .map((play) => toRow(play))
-    .filter((row) => matchesFamily(row, family))
-    .sort((first, second) => compareRows(first, second, sort))
-    .map((row, index) => ({ ...row, index }));
+  const rows = buildRows(plays, sort, family);
   const visibleRows = expanded ? rows : rows.slice(0, DEFAULT_VISIBLE);
   const modUsage = getModUsage(plays).filter((mod) => mod.count > 0);
   const hiddenCount = Math.max(0, rows.length - DEFAULT_VISIBLE);
   const filtersOn = sort !== 'pp' || family !== 'all';
-  const listLabel =
-    family === 'all' && sort === 'pp'
-      ? 'Top 50 plays by PP'
-      : `Top 50 plays, ${sortLabel(sort).toLowerCase()}${
-          family === 'all' ? '' : ` with ${FAMILY_OPTIONS.find((option) => option.key === family)?.label.toLowerCase()} mods`
-        }`;
 
   const resetFilters = () => {
     setSort('pp');
@@ -295,7 +200,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
               <div id="plays-list">
                 <div className="plays-table-wrap">
                   <table className="plays-table">
-                    <caption className="sr-only">{listLabel}</caption>
+                    <caption className="sr-only">{listLabel(sort, family)}</caption>
                     <thead>
                       <tr>
                         <th scope="col" className="cell-rank">
@@ -352,7 +257,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
                   </table>
                 </div>
 
-                <ol className="play-cards" aria-label={listLabel}>
+                <ol className="play-cards" aria-label={listLabel(sort, family)}>
                   {visibleRows.map((row) => (
                     <li key={row.play.ScoreId} className="play-card">
                       <div className="play-card__head">
