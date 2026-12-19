@@ -2048,6 +2048,78 @@ a {
 
 /* Top plays */
 
+.plays-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 24px;
+  margin-bottom: 20px;
+}
+
+.plays-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.plays-control__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.filter-chip:hover,
+.filter-chip:focus-visible {
+  border-color: var(--edge-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.filter-chip.is-active {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: var(--on-accent);
+}
+
+.filter-chip:active {
+  transform: scale(0.96);
+}
+
+.plays-reset {
+  margin-left: auto;
+}
+
 .mods-card {
   margin-bottom: clamp(18px, 2.2vw, 26px);
 }
