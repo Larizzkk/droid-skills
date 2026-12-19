@@ -3,6 +3,7 @@ import { LogoMark, SearchIcon } from './Icons';
 const NAV_ITEMS = [
   { href: '#skills', label: 'Skills' },
   { href: '#form', label: 'Trends' },
+  { href: '#insights', label: 'Patterns' },
   { href: '#plays', label: 'Top 50' },
   { href: '#method', label: 'Method' },
 ];
