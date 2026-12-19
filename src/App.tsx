@@ -14,6 +14,7 @@ import { Hero } from './components/Hero';
 import { PlayerCard, type ProfileSource } from './components/PlayerCard';
 import { SkillsSection } from './components/SkillsSection';
 import { FormSection } from './components/FormSection';
+import { InsightsSection } from './components/InsightsSection';
 import { PlaysSection } from './components/PlaysSection';
 import { MethodSection } from './components/MethodSection';
 import { SiteFooter } from './components/SiteFooter';
@@ -352,6 +353,7 @@ export default function App() {
               />
               <SkillsSection analysis={analysis} />
               <FormSection profile={report.profile} />
+              <InsightsSection profile={report.profile} />
               <PlaysSection profile={report.profile} />
             </div>
           ) : null}

@@ -1750,6 +1750,302 @@ a {
   font-weight: 700;
 }
 
+/* Play patterns */
+
+.insights-layout {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.decay-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.decay-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+  list-style: none;
+}
+
+.decay-stats span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.decay-stats strong {
+  color: var(--pink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.decay-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: clamp(120px, 18vw, 180px);
+  margin-top: 18px;
+  padding-top: 8px;
+  border-bottom: 1.5px solid var(--edge);
+}
+
+.decay-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(to top, rgba(244, 114, 182, 0.35), var(--pink));
+  transform-origin: bottom center;
+  animation: column-grow 0.6s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.decay-note,
+.judgement-note,
+.activity-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.judgement-bar {
+  display: flex;
+  height: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+
+.judgement-bar span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  animation: bar-fill 0.6s ease both;
+}
+
+.judgement-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.judgement-legend li {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.judgement-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.judgement-legend__name {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.judgement-legend__count {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.judgement-legend__share {
+  min-width: 4ch;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+/* The two lower cards stretch to the same height, so their content spreads out
+   instead of leaving a dead gap under the last row. The gap does the spacing,
+   so the per-block top margins would only double it. */
+.judgement-card,
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.judgement-card > *,
+.activity-card > * {
+  margin-top: 0;
+}
+
+.ratio-grid > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.ratio-grid dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ratio-grid dd {
+  margin-top: 6px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.activity-card .panel-head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.freshness {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.freshness--fresh {
+  border-color: rgba(94, 234, 212, 0.4);
+  background: var(--teal-soft);
+  color: #5eead4;
+}
+
+.freshness--recent {
+  border-color: rgba(122, 162, 255, 0.4);
+  background: #14203a;
+  color: #7aa2ff;
+}
+
+.freshness--stale {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: var(--amber-soft);
+  color: #fbbf24;
+}
+
+.freshness--dormant {
+  border-color: rgba(244, 114, 182, 0.4);
+  background: #2a1420;
+  color: #f472b6;
+}
+
+.activity-block {
+  margin-top: 16px;
+}
+
+.activity-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.share-list {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.share-list li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.share-list__name {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.share-list__track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+
+.share-list__track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pink);
+  transform-origin: left center;
+  animation: bar-fill 0.6s ease both;
+}
+
+.share-list__value {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+@media (min-width: 900px) {
+  .insights-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decay-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .decay-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .judgement-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Top plays */
 
 .mods-card {
@@ -3205,6 +3501,15 @@ a {
   to {
     opacity: 1;
     stroke-width: 24;
+  }
+}
+
+@keyframes column-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
   }
 }
 
