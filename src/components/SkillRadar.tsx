@@ -23,6 +23,25 @@ function polarPoint(index: number, radius: number): { x: number; y: number } {
   };
 }
 
+function polarAnglePoint(angle: number, radius: number): { x: number; y: number } {
+  const radians = angle * (Math.PI / 180);
+  return {
+    x: CX + radius * Math.cos(radians),
+    y: CY + radius * Math.sin(radians),
+  };
+}
+
+function sectorPoints(index: number): string {
+  const axisAngle = -90 + index * 60;
+  const points = [{ x: CX, y: CY }];
+
+  for (let angle = axisAngle - 30; angle <= axisAngle + 30; angle += 10) {
+    points.push(polarAnglePoint(angle, RADIUS));
+  }
+
+  return pointsAttr(points);
+}
+
 function pointsAttr(points: Array<{ x: number; y: number }>): string {
   return points.map((point) => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' ');
 }
@@ -83,16 +102,38 @@ export function SkillRadar({ skills, activeKey, onActivate }: SkillRadarProps) {
           <polygon points={pointsAttr(valuePoints)} className="radar__outline" />
         </g>
 
-        <g aria-hidden="true">
-          {skills.map((skill, index) => {
-            const labelPoint = polarPoint(index, LABEL_RADIUS);
-            const angle = -90 + index * 60;
-            const anchor =
-              index === 0 || index === 3 ? 'middle' : angle > -90 && angle < 90 ? 'start' : 'end';
+        <g className="radar__sectors" aria-hidden="true">
+          {skills.map((skill, index) => (
+            <polygon
+              key={skill.key}
+              points={sectorPoints(index)}
+              className="radar__sector"
+              onPointerEnter={() => onActivate(skill.key)}
+              onClick={() => onActivate(skill.key)}
+            />
+          ))}
+        </g>
 
-            return (
+        {skills.map((skill, index) => {
+          const labelPoint = polarPoint(index, LABEL_RADIUS);
+          const angle = -90 + index * 60;
+          const anchor =
+            index === 0 || index === 3 ? 'middle' : angle > -90 && angle < 90 ? 'start' : 'end';
+
+          return (
+            <g
+              key={skill.key}
+              className="radar__label-button"
+              role="button"
+              tabIndex={0}
+              aria-label={`Select ${skill.label} skill`}
+              aria-pressed={skill.key === activeKey}
+              onClick={() => onActivate(skill.key)}
+              onFocus={() => onActivate(skill.key)}
+              onPointerEnter={() => onActivate(skill.key)}
+              onKeyDown={(event) => handleKeyDown(event, skill.key)}
+            >
               <text
-                key={skill.key}
                 x={labelPoint.x}
                 y={labelPoint.y + 6}
                 textAnchor={anchor}
@@ -100,9 +141,9 @@ export function SkillRadar({ skills, activeKey, onActivate }: SkillRadarProps) {
               >
                 {skill.shortLabel}
               </text>
-            );
-          })}
-        </g>
+            </g>
+          );
+        })}
 
         {skills.map((skill, index) => {
           const point = valuePoints[index];
@@ -134,7 +175,7 @@ export function SkillRadar({ skills, activeKey, onActivate }: SkillRadarProps) {
                 onPointerEnter={() => onActivate(skill.key)}
                 onKeyDown={(event) => handleKeyDown(event, skill.key)}
               >
-                <circle r="47" className="radar__hit" />
+                <circle r="10" className="radar__hit" />
                 <circle r="14" className="radar__halo" style={{ stroke: skill.color }} />
                 <circle
                   r={active ? 7.5 : 5}

@@ -155,6 +155,15 @@ describe('App', () => {
     expect(document.querySelector('.radar-readout__title')?.textContent).toContain('Speed');
   });
 
+  it('switches the active radar skill when its radar label is selected', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Select Speed skill' }));
+
+    expect(document.querySelector('.radar-readout__title')?.textContent).toContain('Speed');
+  });
+
   it('expands and collapses the mobile-friendly play list', async () => {
     const user = userEvent.setup();
     render(<App />);
