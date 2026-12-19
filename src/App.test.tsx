@@ -169,6 +169,19 @@ describe('App', () => {
     expect(within(playList).getAllByRole('listitem')).toHaveLength(10);
   });
 
+  it('summarises judgements, PP decay and recent activity', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Play patterns' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'PP decay' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Hit breakdown' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Activity' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /PP by rank/ })).toBeInTheDocument();
+    expect(screen.getByText(/of the last \d+ scores already sit in the top 50/)).toBeInTheDocument();
+  });
+
   it('copies a share link and shows a confirmation toast', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
