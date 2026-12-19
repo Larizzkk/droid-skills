@@ -27,8 +27,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* On phones the nav drops to its own scrolling row, so the header keeps
-            one slot for jumping straight back to the search console. */}
+        {/* On phones the nav is hidden, so this is the only jump target the
+            header keeps: one tap back to the search console. */}
         <a className="site-header__search" href="#search">
           <SearchIcon size={16} />
           Search

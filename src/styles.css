@@ -3056,47 +3056,10 @@ a {
 }
 
 @media (max-width: 940px) {
+  /* The capsule row pushed the header onto two lines on phones and the last
+     link never fit. The report reads top to bottom, so the links go away. */
   .site-nav {
-    order: 3;
-    flex: 1 0 100%;
-    gap: 8px;
-    margin-top: 4px;
-    padding-bottom: 2px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: 2px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .site-nav::-webkit-scrollbar {
     display: none;
-  }
-
-  .site-nav a {
-    flex: none;
-    padding-inline: 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    white-space: nowrap;
-    scroll-snap-align: start;
-    transition:
-      background-color 0.16s ease,
-      border-color 0.16s ease,
-      color 0.16s ease,
-      transform 0.12s ease;
-  }
-
-  .site-nav a::after {
-    display: none;
-  }
-
-  .site-nav a:hover,
-  .site-nav a:focus-visible {
-    border-color: var(--edge-strong);
-    background: var(--paper);
-    color: var(--ink);
   }
 
   .site-header__search {
