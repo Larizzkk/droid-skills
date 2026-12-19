@@ -2,20 +2,23 @@ import { AlertIcon, RefreshIcon } from './Icons';
 
 export function ReportSkeleton() {
   return (
-    <div className="report-skeleton" role="status" aria-live="polite" aria-busy="true">
+    // <output> is a polite live region by nature, so the loading text is
+    // announced without extra roles. Its children are spans because output
+    // only accepts phrasing content.
+    <output className="report-skeleton" aria-busy="true">
       <span className="sr-only">Loading profile…</span>
-      <div className="skeleton skeleton--player" aria-hidden="true" />
-      <div className="skeleton-skills" aria-hidden="true">
-        <div className="skeleton skeleton--radar" />
-        <div className="skeleton-lines">
-          <div className="skeleton skeleton--line skeleton--line-lg" />
-          <div className="skeleton skeleton--line" />
-          <div className="skeleton skeleton--line" />
-          <div className="skeleton skeleton--line" />
-          <div className="skeleton skeleton--line skeleton--line-sm" />
-        </div>
-      </div>
-    </div>
+      <span className="skeleton skeleton--player" aria-hidden="true" />
+      <span className="skeleton-skills" aria-hidden="true">
+        <span className="skeleton skeleton--radar" />
+        <span className="skeleton-lines">
+          <span className="skeleton skeleton--line skeleton--line-lg" />
+          <span className="skeleton skeleton--line" />
+          <span className="skeleton skeleton--line" />
+          <span className="skeleton skeleton--line" />
+          <span className="skeleton skeleton--line skeleton--line-sm" />
+        </span>
+      </span>
+    </output>
   );
 }
 

@@ -2874,6 +2874,8 @@ a {
 }
 
 .skeleton {
+  /* Spans now, so they need block behaviour for height to apply. */
+  display: block;
   border: 1.5px solid var(--line);
   border-radius: 10px;
   background: linear-gradient(90deg, #1c1c22 25%, #26262e 37%, #1c1c22 63%);
