@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { DroidProfile } from '../types/osudroid';
 import type { SkillAnalysis } from '../lib/skills';
 import { getAvatarUrl, getBannerUrl } from '../lib/api';
+import { getPlayStyle } from '../lib/playerType';
 import {
   formatDate,
   formatDateTime,
@@ -100,6 +101,7 @@ export function PlayerCard({
   const hasBanner = Boolean(bannerUrl) && !bannerFailed;
   const badge = sourceLabel(source, loadedAt, capturedAt);
   const role = roleLabel(profile);
+  const playStyle = getPlayStyle(profile, analysis);
 
   const stats = [
     {
@@ -223,6 +225,19 @@ export function PlayerCard({
             </div>
           ))}
         </dl>
+
+        <div className="player-style">
+          <div className="player-style__head">
+            <span className="player-style__label">Play style</span>
+            <strong className="player-style__name">{playStyle.style.name}</strong>
+          </div>
+          <p className="player-style__tagline">{playStyle.style.tagline}</p>
+          <ul className="player-style__facts">
+            {playStyle.evidence.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </article>
   );
