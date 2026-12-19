@@ -75,7 +75,7 @@ export function SkillsSection({ analysis }: SkillsSectionProps) {
             </p>
           </div>
 
-          <div className="skill-list" role="group" aria-label="Skills">
+          <fieldset className="skill-list" aria-label="Skills">
             {analysis.skills.map((skill) => {
               const active = skill.key === activeSkill.key;
               return (
@@ -102,7 +102,7 @@ export function SkillsSection({ analysis }: SkillsSectionProps) {
                 </button>
               );
             })}
-          </div>
+          </fieldset>
 
           <div className="advice">
             <span className="advice__icon" aria-hidden="true">

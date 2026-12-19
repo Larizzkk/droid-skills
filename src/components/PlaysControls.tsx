@@ -24,11 +24,11 @@ export function PlaysControls({
 }: PlaysControlsProps) {
   return (
     <div className="plays-controls">
-      <div className="plays-control">
+      <fieldset className="plays-control" aria-labelledby="plays-sort-label">
         <span className="plays-control__label" id="plays-sort-label">
           Sort by
         </span>
-        <div className="filter-row" role="group" aria-labelledby="plays-sort-label">
+        <div className="filter-row">
           {SORT_OPTIONS.map((option) => (
             <button
               key={option.key}
@@ -41,13 +41,13 @@ export function PlaysControls({
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div className="plays-control">
+      <fieldset className="plays-control" aria-labelledby="plays-family-label">
         <span className="plays-control__label" id="plays-family-label">
           Mods
         </span>
-        <div className="filter-row" role="group" aria-labelledby="plays-family-label">
+        <div className="filter-row">
           {FAMILY_OPTIONS.map((option) => (
             <button
               key={option.key}
@@ -60,7 +60,7 @@ export function PlaysControls({
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       {filtersOn ? (
         <button className="btn btn--ghost plays-reset" type="button" onClick={onReset}>

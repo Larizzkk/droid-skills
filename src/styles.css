@@ -1333,6 +1333,11 @@ a {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* The list is a fieldset now; drop the browser's default box around it. */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .skill-row {
@@ -2061,6 +2066,10 @@ a {
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  /* Fieldsets ship with a border and padding; the layout does the spacing. */
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .plays-control__label {
