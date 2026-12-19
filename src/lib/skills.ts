@@ -186,8 +186,9 @@ function zeroAnalysis(): SkillAnalysis {
   };
 }
 
-export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
-  const top = (profile.Top50Plays ?? [])
+/** Keeps only the plays the axes are scored from: rated, valid, best first. */
+function selectRatedPlays(profile: DroidProfile): DroidScore[] {
+  return (profile.Top50Plays ?? [])
     .filter(
       (score) =>
         typeof score?.MapPP === 'number' &&
@@ -198,10 +199,11 @@ export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
     )
     .sort((a, b) => b.MapPP - a.MapPP)
     .slice(0, TOP_PLAYS_FOR_SKILLS);
+}
 
-  if (top.length === 0) return zeroAnalysis();
-
-  const plays: RatedPlay[] = top.map((score, index) => {
+/** Adds the per-play numbers the signals are averaged from, ranked by PP. */
+function toRatedPlays(top: DroidScore[]): RatedPlay[] {
+  return top.map((score, index) => {
     const judgements = getJudgementCount(score);
     const misses = Math.max(0, score.MapMiss ?? 0);
 
@@ -220,13 +222,33 @@ export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
       noMiss: misses === 0,
     };
   });
+}
 
+/**
+ * The weighted inputs every axis reads from. A profile with few rated plays
+ * gets pulled toward 0.5 here (`withNeutral`), so a single score cannot look
+ * like a settled reading.
+ */
+interface SkillSignals {
+  base: number;
+  accuracyQuality: number;
+  hiddenShare: number;
+  hardRockShare: number;
+  easyShare: number;
+  flashlightShare: number;
+  speedModShare: number;
+  speedSignal: number;
+  enduranceSignal: number;
+  consistencySignal: number;
+  precisionQuality: number;
+}
+
+function computeSignals(profile: DroidProfile, plays: RatedPlay[]): SkillSignals {
   const totalWeight = plays.reduce((sum, play) => sum + play.weight, 0);
   const average = (value: (play: RatedPlay) => number): number =>
     plays.reduce((sum, play) => sum + play.weight * value(play), 0) / totalWeight;
 
-  const ratedPlayCount = plays.length;
-  const sample = clamp01(ratedPlayCount / 10);
+  const sample = clamp01(plays.length / 10);
   const withNeutral = (signal: number): number => sample * signal + (1 - sample) * 0.5;
 
   const weightedAccuracy = average((play) => play.accuracy);
@@ -238,27 +260,44 @@ export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
 
   const anchorPP =
     Number.isFinite(profile.OverallPP) && profile.OverallPP > 0 ? profile.OverallPP : weightedPp;
-  const base = ppBase(anchorPP);
-
-  const hiddenShare = average((play) => (play.mods.hasHidden ? 1 : 0));
-  const hardRockShare = average((play) => (play.mods.hasHardRock ? 1 : 0));
-  const easyShare = average((play) => (play.mods.hasEasy ? 1 : 0));
-  const flashlightShare = average((play) => (play.mods.hasFlashlight ? 1 : 0));
-  const speedModShare = average((play) => (play.mods.hasSpeed ? 1 : 0));
-  const speedSignal = average((play) => clamp01((play.mods.rate - 1) / 0.8));
 
   const noMissRate = average((play) => (play.noMiss ? 1 : 0));
-  const comboFill = average((play) => play.comboFill);
-  const enduranceSignal = withNeutral(0.5 * noMissRate + 0.5 * comboFill);
-
   const accStability = 1 - clamp01(accuracyStdDev / 0.06);
-  const consistencySignal = withNeutral(0.6 * accStability + 0.4 * noMissRate);
-
   const accuracyQuality = clamp01((weightedAccuracy - 0.8) / 0.19);
   const missQuality = 1 - clamp01(weightedMissRate / 0.02);
-  const precisionQuality = 0.75 * accuracyQuality + 0.25 * missQuality;
 
-  const raw: Record<SkillKey, number> = {
+  return {
+    base: ppBase(anchorPP),
+    accuracyQuality,
+    hiddenShare: average((play) => (play.mods.hasHidden ? 1 : 0)),
+    hardRockShare: average((play) => (play.mods.hasHardRock ? 1 : 0)),
+    easyShare: average((play) => (play.mods.hasEasy ? 1 : 0)),
+    flashlightShare: average((play) => (play.mods.hasFlashlight ? 1 : 0)),
+    speedModShare: average((play) => (play.mods.hasSpeed ? 1 : 0)),
+    speedSignal: average((play) => clamp01((play.mods.rate - 1) / 0.8)),
+    enduranceSignal: withNeutral(0.5 * noMissRate + 0.5 * average((play) => play.comboFill)),
+    consistencySignal: withNeutral(0.6 * accStability + 0.4 * noMissRate),
+    precisionQuality: 0.75 * accuracyQuality + 0.25 * missQuality,
+  };
+}
+
+/** Turns the signals into the raw 0-100 axis values, before clamping. */
+function scoreAxes(signals: SkillSignals): Record<SkillKey, number> {
+  const { base } = signals;
+  const {
+    accuracyQuality,
+    hiddenShare,
+    hardRockShare,
+    easyShare,
+    flashlightShare,
+    speedModShare,
+    speedSignal,
+    enduranceSignal,
+    consistencySignal,
+    precisionQuality,
+  } = signals;
+
+  return {
     aim:
       base *
       (0.84 +
@@ -280,6 +319,15 @@ export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
     precision: base * (0.62 + 0.38 * precisionQuality) * (1 - 0.08 * easyShare),
     consistency: base * (0.74 + 0.26 * consistencySignal),
   };
+}
+
+export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
+  const top = selectRatedPlays(profile);
+  if (top.length === 0) return zeroAnalysis();
+
+  const plays = toRatedPlays(top);
+  const signals = computeSignals(profile, plays);
+  const raw = scoreAxes(signals);
 
   const skills: SkillScore[] = SKILL_META.map((meta) => ({
     key: meta.key,
@@ -311,7 +359,7 @@ export function analyzeProfile(profile: DroidProfile): SkillAnalysis {
       ? 'All six axes sit close together. You develop different parts of the game at a similar pace.'
       : strongestMeta.archetypeBlurb,
     advice: SKILLS_BY_KEY[weakest.key].advice,
-    ratedPlayCount,
+    ratedPlayCount: plays.length,
     spread,
   };
 }
