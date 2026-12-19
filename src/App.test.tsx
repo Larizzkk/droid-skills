@@ -182,6 +182,29 @@ describe('App', () => {
     expect(screen.getByText(/of the last \d+ scores already sit in the top 50/)).toBeInTheDocument();
   });
 
+  it('sorts and filters the top 50 list', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Accuracy' }));
+    expect(screen.getByRole('list', { name: 'Top 50 plays, accuracy' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Accuracy, highest first. On phones the list switches to cards.'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Easy' }));
+    expect(screen.getByText('Showing 10 of 47')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'No mods' }));
+    expect(screen.getByText('No plays match this filter.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
+    expect(screen.getByText('Showing 10 of 50')).toBeInTheDocument();
+  });
+
   it('copies a share link and shows a confirmation toast', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
