@@ -37,7 +37,7 @@ Vite prints a local address, usually `http://localhost:5173`.
 | `npm run build` | Type check and production build into `dist/` |
 | `npm run preview` | Serve the built site locally |
 | `npm run lint` | ESLint with TypeScript, React Hooks, Refresh, and jsx-a11y |
-| `npm test` | Vitest: 70 tests |
+| `npm test` | Vitest: 79 tests |
 | `npm run test:watch` | Tests in watch mode |
 | `npm run check` | Lint, tests, and build in one command |
 
@@ -84,7 +84,8 @@ npm test
 
 - `skills.test.ts`: axes, index, empty profile, growth with PP, mod effects, EZ, misses, and a single play.
 - `mods.test.ts`: CS, DT, NC, HT, mod chips, and families.
-- `charts.test.ts`: map title parsing, grades, trend, mods, and PP concentration.
+- `charts.test.ts`: map title parsing, grades, trend, mods, PP concentration, and the accuracy scale.
+- `playFilters.test.ts`: top-50 sorting, mod-family filters, and the list labels they produce.
 - `insights.test.ts`: judgement ratios, PP decay shares, freshness buckets, overlap, and clock and mod-family distributions.
 - `api.test.ts`: query validation, URLs, 404/429/5xx/network/abort errors, cache, and TTL.
 - `format.test.ts`: numbers, dates, regions, and plural forms.
@@ -114,6 +115,7 @@ src/
     insights.ts           judgement, PP decay, and activity math
     mods.ts               mod parsing and rates
     charts.ts             chart and table data
+    playFilters.ts        top-50 sorting, filters, and list labels
     format.ts             Intl formatting
   test/                   setup and factories
   styles.css              design system and responsive rules
