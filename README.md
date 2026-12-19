@@ -1,6 +1,6 @@
 # droid-skills
 
-An unofficial skill report for [osu!droid](https://new.osudroid.moe/) profiles. The site loads a public player profile, scores six skill axes, draws a radar, an accuracy trend, and a grade donut, lists the top 50 plays, and explains the method.
+An unofficial skill report for [osu!droid](https://new.osudroid.moe/) profiles. The site loads a public player profile, scores six skill axes, draws a radar, an accuracy trend, and a grade donut, breaks down judgements, PP decay and recent activity, lists the top 50 plays, and explains the method.
 
 The project is static. It can be hosted on GitHub Pages with no server, database, or API key.
 
@@ -11,10 +11,11 @@ The project is static. It can be hosted on GitHub Pages with no server, database
 - Interactive radar. Vertices and skill rows work with a mouse, touch, and keyboard.
 - Accuracy chart for recent plays. Hover, tap, or use the arrow keys, `Home`, and `End`.
 - Grade mix for the top 50, the share of PP from the five best plays, and mod usage.
-- Top 50 plays: a table on desktop and cards on phones, with a toggle between 10 and all rows.
+- Play patterns: a hit breakdown from the judgement counters, a PP decay curve with the top 1, 5, 10, and 25 share of the pool, and an activity panel with freshness, weekly pace, effective clock, and mod-family distribution.
+- Top 50 plays: a table on desktop and cards on phones, with a toggle between 10 and all rows, sorting by PP, accuracy, combo, or date, and mod-family filters.
 - Shareable URL state: `?player=Rian8337` or `?player=177955` opens the same report.
 - Profile cache in `localStorage` for 15 minutes. Refresh always requests live data.
-- Light print-inspired layout, responsive from 320 px, visible focus, reduced motion support, semantic tables, and labelled charts.
+- Black and soft-pink theme, responsive from 320 px, visible focus, reduced motion support, semantic tables, and labelled charts.
 - When the API fails, the site shows a plain error and keeps the demo profile one click away.
 
 ## Quick start
@@ -36,7 +37,7 @@ Vite prints a local address, usually `http://localhost:5173`.
 | `npm run build` | Type check and production build into `dist/` |
 | `npm run preview` | Serve the built site locally |
 | `npm run lint` | ESLint with TypeScript, React Hooks, Refresh, and jsx-a11y |
-| `npm test` | Vitest: 57 tests |
+| `npm test` | Vitest: 70 tests |
 | `npm run test:watch` | Tests in watch mode |
 | `npm run check` | Lint, tests, and build in one command |
 
@@ -84,9 +85,10 @@ npm test
 - `skills.test.ts`: axes, index, empty profile, growth with PP, mod effects, EZ, misses, and a single play.
 - `mods.test.ts`: CS, DT, NC, HT, mod chips, and families.
 - `charts.test.ts`: map title parsing, grades, trend, mods, and PP concentration.
+- `insights.test.ts`: judgement ratios, PP decay shares, freshness buckets, overlap, and clock and mod-family distributions.
 - `api.test.ts`: query validation, URLs, 404/429/5xx/network/abort errors, cache, and TTL.
 - `format.test.ts`: numbers, dates, regions, and plural forms.
-- `App.test.tsx`: demo, search by name and ID, errors, URL loading, fallback, radar, top list toggle, and sharing.
+- `App.test.tsx`: demo, search by name and ID, errors, URL loading, fallback, radar, play patterns, top list toggle and filters, and sharing.
 
 ## Deploy to GitHub Pages
 
@@ -104,11 +106,12 @@ The site is static and uses relative paths, so it also runs on Cloudflare Pages,
 ```text
 src/
   App.tsx                 state, search, URL, cache, sharing
-  components/             header, hero, player card, radar, charts, top plays, method
+  components/             header, hero, player card, radar, charts, play patterns, top plays, method
   data/                   demo profile snapshot
   lib/
     api.ts                API client, validation, cache
     skills.ts             six axes and index
+    insights.ts           judgement, PP decay, and activity math
     mods.ts               mod parsing and rates
     charts.ts             chart and table data
     format.ts             Intl formatting
