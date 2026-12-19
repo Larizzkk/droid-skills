@@ -365,9 +365,9 @@ export default function App() {
       <SiteFooter />
 
       {toast ? (
-        <div className="toast" role="status" aria-live="polite">
-          {toast}
-        </div>
+        // <output> already announces itself as a polite live region, so no
+        // explicit role is needed here.
+        <output className="toast">{toast}</output>
       ) : null}
     </div>
   );
