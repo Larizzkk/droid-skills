@@ -4,8 +4,6 @@ import { FAMILY_COLORS, getModUsage } from '../lib/charts';
 import { getChipFamily } from '../lib/mods';
 import {
   DEFAULT_VISIBLE,
-  FAMILY_OPTIONS,
-  SORT_OPTIONS,
   buildRows,
   listLabel,
   sortLabel,
@@ -14,6 +12,7 @@ import {
 } from '../lib/playFilters';
 import { formatDate, formatDecimal, formatNumber, formatPercent } from '../lib/format';
 import { ChevronDownIcon, InfoIcon } from './Icons';
+import { PlaysControls } from './PlaysControls';
 
 interface PlaysSectionProps {
   profile: DroidProfile;
@@ -145,51 +144,14 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
               </span>
             </div>
 
-            <div className="plays-controls">
-              <div className="plays-control">
-                <span className="plays-control__label" id="plays-sort-label">
-                  Sort by
-                </span>
-                <div className="filter-row" role="group" aria-labelledby="plays-sort-label">
-                  {SORT_OPTIONS.map((option) => (
-                    <button
-                      key={option.key}
-                      type="button"
-                      className={`filter-chip${sort === option.key ? ' is-active' : ''}`}
-                      aria-pressed={sort === option.key}
-                      onClick={() => setSort(option.key)}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="plays-control">
-                <span className="plays-control__label" id="plays-family-label">
-                  Mods
-                </span>
-                <div className="filter-row" role="group" aria-labelledby="plays-family-label">
-                  {FAMILY_OPTIONS.map((option) => (
-                    <button
-                      key={option.key}
-                      type="button"
-                      className={`filter-chip${family === option.key ? ' is-active' : ''}`}
-                      aria-pressed={family === option.key}
-                      onClick={() => setFamily(option.key)}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {filtersOn ? (
-                <button className="btn btn--ghost plays-reset" type="button" onClick={resetFilters}>
-                  Clear filters
-                </button>
-              ) : null}
-            </div>
+            <PlaysControls
+              sort={sort}
+              family={family}
+              filtersOn={filtersOn}
+              onSortChange={setSort}
+              onFamilyChange={setFamily}
+              onReset={resetFilters}
+            />
 
             {rows.length === 0 ? (
               <div className="chart-empty">
