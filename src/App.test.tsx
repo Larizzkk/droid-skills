@@ -178,8 +178,24 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'PP decay' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Hit breakdown' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Activity' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /PP by rank/ })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: /PP by rank/ })).toBeInTheDocument();
     expect(screen.getByText(/of the last \d+ scores already sit in the top 50/)).toBeInTheDocument();
+  });
+
+  it('scrubs the PP decay chart with the keyboard', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const chart = screen.getByRole('slider', { name: /PP by rank/ });
+    expect(chart).toHaveAttribute('aria-valuenow', '1');
+
+    await user.click(chart);
+    await user.keyboard('{ArrowRight}');
+    expect(chart).toHaveAttribute('aria-valuenow', '2');
+    expect(screen.getByText('Rank #2')).toBeInTheDocument();
+
+    await user.keyboard('{End}');
+    expect(chart).toHaveAttribute('aria-valuenow', chart.getAttribute('aria-valuemax'));
   });
 
   it('sorts and filters the top 50 list', async () => {

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { GradeSegment } from '../lib/charts';
 import { formatPercent, pluralize } from '../lib/format';
 
@@ -14,6 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
   const total = segments.reduce((sum, segment) => sum + segment.count, 0);
+  const [selected, setSelected] = useState<string | null>(null);
 
   if (total === 0) {
     return (
@@ -32,8 +34,8 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
     );
   }
 
+  const active = segments.find((segment) => segment.grade === selected) ?? null;
   const gap = segments.length > 1 ? 3 : 0;
-  const ariaSummary = segments.map((segment) => `${segment.grade}: ${segment.count}`).join(', ');
   const arcs = segments
     .reduce<{
       items: Array<{ segment: GradeSegment; dashOffset: number; length: number }>;
@@ -62,11 +64,9 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
 
       <div className="donut-layout">
         <div className="donut-chart">
-          <svg
-            viewBox={`0 0 ${SIZE} ${SIZE}`}
-            role="img"
-            aria-label={`Donut chart of grades in the top 50. ${ariaSummary}.`}
-          >
+          {/* The ring is a picture; the legend rows underneath are the buttons
+              that carry the same numbers for keyboards and screen readers. */}
+          <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
             <circle
               cx={CENTER}
               cy={CENTER}
@@ -87,8 +87,11 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
                 strokeDasharray={`${length} ${CIRCUMFERENCE - length}`}
                 strokeDashoffset={dashOffset}
                 transform={`rotate(-90 ${CENTER} ${CENTER})`}
-                className="donut-chart__arc"
+                className={`donut-chart__arc${segment.grade === active?.grade ? ' is-active' : ''}`}
                 style={{ animationDelay: `${index * 90}ms` }}
+                onClick={() =>
+                  setSelected((current) => (current === segment.grade ? null : segment.grade))
+                }
               >
                 <title>
                   {segment.grade}: {segment.count}
@@ -96,10 +99,12 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
               </circle>
             ))}
             <text x={CENTER} y={CENTER - 2} textAnchor="middle" className="donut-chart__total">
-              {total}
+              {active ? active.grade : total}
             </text>
             <text x={CENTER} y={CENTER + 22} textAnchor="middle" className="donut-chart__label">
-              {pluralize(total, 'play', 'plays')}
+              {active
+                ? `${formatPercent(active.share, 0)} of plays`
+                : pluralize(total, 'play', 'plays')}
             </text>
           </svg>
         </div>
@@ -107,18 +112,41 @@ export function GradeDonut({ segments, top5Share }: GradeDonutProps) {
         <ul className="grade-legend" aria-label="Grades and counts">
           {segments.map((segment) => (
             <li key={segment.grade}>
-              <span
-                className="grade-legend__dot"
-                style={{ backgroundColor: segment.color }}
-                aria-hidden="true"
-              />
-              <span className="grade-legend__grade">{segment.grade}</span>
-              <span className="grade-legend__count">{segment.count}</span>
-              <span className="grade-legend__share">{formatPercent(segment.share, 0)}</span>
+              <button
+                type="button"
+                className={`grade-legend__row${segment.grade === active?.grade ? ' is-active' : ''}`}
+                aria-pressed={segment.grade === active?.grade}
+                onClick={() =>
+                  setSelected((current) => (current === segment.grade ? null : segment.grade))
+                }
+              >
+                <span
+                  className="grade-legend__dot"
+                  style={{ backgroundColor: segment.color }}
+                  aria-hidden="true"
+                />
+                <span className="grade-legend__grade">{segment.grade}</span>
+                <span className="grade-legend__count">{segment.count}</span>
+                <span className="grade-legend__share">{formatPercent(segment.share, 0)}</span>
+              </button>
             </li>
           ))}
         </ul>
       </div>
+
+      <p className="chart-readout" aria-live="polite">
+        {active ? (
+          <>
+            <strong>{active.grade}</strong>
+            <span>
+              {active.count} {pluralize(active.count, 'play', 'plays')}
+            </span>
+            <span>{formatPercent(active.share, 1)} of the top 50</span>
+          </>
+        ) : (
+          <span className="chart-readout__hint">Tap a slice or a grade row to inspect it.</span>
+        )}
+      </p>
 
       <p className="donut-note">
         The top 5 plays supply <strong>{formatPercent(top5Share, 0)}</strong> of the PP inside the
