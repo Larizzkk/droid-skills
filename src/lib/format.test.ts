@@ -19,6 +19,7 @@ describe('number and date formatting', () => {
     expect(plainSpaces(formatDecimal(18770.44))).toBe('18,770.4');
     expect(plainSpaces(formatPercent(0.9675))).toBe('96.75%');
     expect(plainSpaces(formatPercent(0.9675, 0))).toBe('97%');
+    expect(plainSpaces(formatPercent(0.0426, 1))).toBe('4.3%');
     expect(formatNumber(undefined)).toBe('0');
     expect(formatNumber(Number.NaN)).toBe('0');
   });

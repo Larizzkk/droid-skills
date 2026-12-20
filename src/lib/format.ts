@@ -18,6 +18,11 @@ const shortPercentFormatter = new Intl.NumberFormat(LOCALE, {
   style: 'percent',
   maximumFractionDigits: 0,
 });
+const singlePercentFormatter = new Intl.NumberFormat(LOCALE, {
+  style: 'percent',
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 const dateFormatter = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',
   month: 'short',
@@ -48,9 +53,14 @@ export function formatDecimal(value: number | null | undefined): string {
   return decimalFormatter.format(safeNumber(value));
 }
 
-export function formatPercent(value: number | null | undefined, digits: 2 | 0 = 2): string {
+export function formatPercent(
+  value: number | null | undefined,
+  digits: 2 | 1 | 0 = 2,
+): string {
   const safe = safeNumber(value);
-  return digits === 0 ? shortPercentFormatter.format(safe) : percentFormatter.format(safe);
+  if (digits === 0) return shortPercentFormatter.format(safe);
+  if (digits === 1) return singlePercentFormatter.format(safe);
+  return percentFormatter.format(safe);
 }
 
 export function formatDate(value: string | Date | null | undefined): string {
