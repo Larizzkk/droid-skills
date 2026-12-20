@@ -240,6 +240,23 @@ describe('App', () => {
     expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
   });
 
+  it('inspects a grade from the donut legend', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const legend = screen.getByRole('list', { name: 'Grades and counts' });
+    const rows = within(legend).getAllByRole('button');
+    expect(rows.length).toBeGreaterThan(1);
+
+    await user.click(rows[0]!);
+    expect(rows[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/of the top 50$/)).toBeInTheDocument();
+
+    await user.click(rows[0]!);
+    expect(rows[0]).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('Tap a slice or a grade row to inspect it.')).toBeInTheDocument();
+  });
+
   it('switches the list to every score on record', async () => {
     const user = userEvent.setup();
     render(<App />);
