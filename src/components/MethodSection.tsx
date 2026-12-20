@@ -90,6 +90,16 @@ export function MethodSection() {
           </details>
 
           <details className="faq-item">
+            <summary>How is the play style picked?</summary>
+            <p>
+              The report matches the same public numbers against a catalogue of 35 styles and
+              keeps one winner. Rare habits win over generic ones: a profile that plays mostly
+              with FL becomes The Flashlight Oracle before any broad reading applies, and the
+              card shows the two or three facts behind the pick.
+            </p>
+          </details>
+
+          <details className="faq-item">
             <summary>Why are BPM and beatmap stars missing?</summary>
             <p>
               The profile endpoint returns top plays and recent scores without star rating, BPM, or

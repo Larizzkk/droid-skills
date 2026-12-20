@@ -1,6 +1,6 @@
 # droid-skills
 
-An unofficial skill report for [osu!droid](https://new.osudroid.moe/) profiles. The site loads a public player profile, scores six skill axes, draws a radar, an accuracy trend, and a grade donut, breaks down judgements, PP decay and recent activity, lists the top 50 plays, and explains the method.
+An unofficial skill report for [osu!droid](https://new.osudroid.moe/) profiles. The site loads a public player profile, names the play style behind the numbers, scores six skill axes, draws a radar, an accuracy trend, and a grade donut, breaks down judgements, PP decay and recent activity, lists the top 50 plays or every score on record, and explains the method.
 
 The project is static. It can be hosted on GitHub Pages with no server, database, or API key.
 
@@ -11,11 +11,13 @@ The project is static. It can be hosted on GitHub Pages with no server, database
 - Interactive radar. Vertices and skill rows work with a mouse, touch, and keyboard.
 - Accuracy chart for recent plays. Hover, tap, or use the arrow keys, `Home`, and `End`.
 - Grade mix for the top 50, the share of PP from the five best plays, and mod usage.
+- Play style: one named read on the player, from a catalogue of 35 types such as The HD Ghost, The Career Grinder, or The Blank Slate, with the two or three numbers that earned it.
 - Play patterns: a hit breakdown from the judgement counters, a PP decay curve with the top 1, 5, 10, and 25 share of the pool, and an activity panel with freshness, weekly pace, effective clock, and mod-family distribution.
-- Top 50 plays: a table on desktop and cards on phones, with a toggle between 10 and all rows, sorting by PP, accuracy, combo, or date, and mod-family filters.
+- Touchable charts: the decay bars, the judgement bar, and the grade ring answer a drag, a tap, or the arrow keys, and a readout under each chart spells out the selected slice. Tapping a mod row filters the list below it.
+- Top 50 plays or every score on record: the `All scores` button unions the ranked window with the last 50 played, then a table on desktop and cards on phones, with a toggle between 10 and all rows, sorting by PP, accuracy, combo, or date, and mod-family filters.
 - Shareable URL state: `?player=Rian8337` or `?player=177955` opens the same report.
 - Profile cache in `localStorage` for 15 minutes. Refresh always requests live data.
-- Black and soft-pink theme, responsive from 320 px, visible focus, reduced motion support, semantic tables, and labelled charts.
+- Black and soft-pink theme, responsive from 320 px, visible focus, reduced motion support, semantic tables, and labelled charts. On phones the section links drop out of the header so it stays one line.
 - When the API fails, the site shows a plain error and keeps the demo profile one click away.
 
 ## Quick start
@@ -37,7 +39,7 @@ Vite prints a local address, usually `http://localhost:5173`.
 | `npm run build` | Type check and production build into `dist/` |
 | `npm run preview` | Serve the built site locally |
 | `npm run lint` | ESLint with TypeScript, React Hooks, Refresh, and jsx-a11y |
-| `npm test` | Vitest: 79 tests |
+| `npm test` | Vitest: 98 tests |
 | `npm run test:watch` | Tests in watch mode |
 | `npm run check` | Lint, tests, and build in one command |
 
@@ -85,11 +87,12 @@ npm test
 - `skills.test.ts`: axes, index, empty profile, growth with PP, mod effects, EZ, misses, and a single play.
 - `mods.test.ts`: CS, DT, NC, HT, mod chips, and families.
 - `charts.test.ts`: map title parsing, grades, trend, mods, PP concentration, and the accuracy scale.
-- `playFilters.test.ts`: top-50 sorting, mod-family filters, and the list labels they produce.
+- `playFilters.test.ts`: top-50 sorting, mod-family filters, the score pool as top or all, and the list labels they produce.
+- `playerType.test.ts`: catalogue variety, the priority order, and one style per habit.
 - `insights.test.ts`: judgement ratios, PP decay shares, freshness buckets, overlap, and clock and mod-family distributions.
 - `api.test.ts`: query validation, URLs, 404/429/5xx/network/abort errors, cache, and TTL.
-- `format.test.ts`: numbers, dates, regions, and plural forms.
-- `App.test.tsx`: demo, search by name and ID, errors, URL loading, fallback, radar, play patterns, top list toggle and filters, and sharing.
+- `format.test.ts`: numbers, dates, regions, percents, and plural forms.
+- `App.test.tsx`: demo, search by name and ID, errors, URL loading, fallback, radar, play patterns, decay scrubbing, the top list toggle and filters, the all-scores switch, and sharing.
 
 ## Deploy to GitHub Pages
 
@@ -115,7 +118,8 @@ src/
     insights.ts           judgement, PP decay, and activity math
     mods.ts               mod parsing and rates
     charts.ts             chart and table data
-    playFilters.ts        top-50 sorting, filters, and list labels
+    playerType.ts         play-style catalogue and classifier
+    playFilters.ts        score pool, sorting, filters, and list labels
     format.ts             Intl formatting
   test/                   setup and factories
   styles.css              design system and responsive rules
