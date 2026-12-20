@@ -221,6 +221,25 @@ describe('App', () => {
     expect(screen.getByText('Showing 10 of 50')).toBeInTheDocument();
   });
 
+  it('filters the list when a mod row is tapped', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const rows = within(
+      screen.getByRole('list', { name: 'Mod usage in the top 50' }),
+    ).getAllByRole('button');
+    expect(rows.length).toBeGreaterThan(0);
+    const firstRow = rows[0]!;
+
+    await user.click(firstRow);
+    expect(firstRow).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('list', { name: /with .* mods$/ })).toBeInTheDocument();
+
+    await user.click(firstRow);
+    expect(firstRow).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
+  });
+
   it('copies a share link and shows a confirmation toast', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

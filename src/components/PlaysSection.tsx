@@ -68,7 +68,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
               <div>
                 <h3>Mods in the top 50</h3>
                 <p className="panel-sub">
-                  A score can count toward several mods. Plays without mods are not listed.
+                  A score can count toward several mods. Tap a row to filter the list below.
                 </p>
               </div>
               <span className="panel-note">
@@ -81,25 +81,35 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
             ) : (
               <ul className="mod-usage" aria-label="Mod usage in the top 50">
                 {modUsage.map((mod) => {
-                  const family = getChipFamily(mod.name);
-                  const color = FAMILY_COLORS[family];
+                  const modFamily = getChipFamily(mod.name);
+                  const color = FAMILY_COLORS[modFamily];
+                  const isOn = family === modFamily;
                   return (
-                    <li key={mod.name} className="mod-usage__item">
-                      <div className="mod-usage__top">
-                        <span className="mod-usage__name">
-                          <i style={{ backgroundColor: color }} aria-hidden="true" />
-                          {mod.name}
+                    <li key={mod.name}>
+                      {/* One tap on a row drives the filter on the list below,
+                          so the bar is a control and not just a caption. */}
+                      <button
+                        type="button"
+                        className={`mod-usage__item${isOn ? ' is-active' : ''}`}
+                        aria-pressed={isOn}
+                        onClick={() => setFamily(isOn ? 'all' : modFamily)}
+                      >
+                        <span className="mod-usage__top">
+                          <span className="mod-usage__name">
+                            <i style={{ backgroundColor: color }} aria-hidden="true" />
+                            {mod.name}
+                          </span>
+                          <span className="mod-usage__stats">
+                            {mod.count} of {plays.length} ({formatPercent(mod.share, 0)})
+                          </span>
                         </span>
-                        <span className="mod-usage__stats">
-                          {mod.count} of {plays.length} ({formatPercent(mod.share, 0)})
+                        <span className="mod-usage__track" aria-hidden="true">
+                          <span
+                            className="mod-usage__fill"
+                            style={{ width: `${Math.max(2, mod.share * 100)}%`, backgroundColor: color }}
+                          />
                         </span>
-                      </div>
-                      <span className="mod-usage__track" aria-hidden="true">
-                        <span
-                          className="mod-usage__fill"
-                          style={{ width: `${Math.max(2, mod.share * 100)}%`, backgroundColor: color }}
-                        />
-                      </span>
+                      </button>
                     </li>
                   );
                 })}

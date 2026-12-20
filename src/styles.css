@@ -2330,11 +2330,40 @@ a {
   gap: 15px 32px;
 }
 
+.mod-usage li {
+  min-width: 0;
+}
+
+/* A row is a button: tapping it filters the list below by that mod family. */
 .mod-usage__item {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  width: 100%;
   min-width: 0;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.mod-usage__item:hover,
+.mod-usage__item:focus-visible {
+  border-color: var(--line);
+  background: var(--paper-2);
+}
+
+.mod-usage__item.is-active {
+  border-color: var(--pink);
+  background: var(--pink-soft);
 }
 
 .mod-usage__top {
