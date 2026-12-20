@@ -118,7 +118,8 @@ src/
     insights.ts           judgement, PP decay, and activity math
     mods.ts               mod parsing and rates
     charts.ts             chart and table data
-    playerType.ts         play-style catalogue and classifier
+    playerType.ts         play-style classifier
+    playerStyles.ts       play-style catalogue and matchers
     playFilters.ts        score pool, sorting, filters, and list labels
     format.ts             Intl formatting
   test/                   setup and factories
