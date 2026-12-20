@@ -1,29 +1,54 @@
 import {
   FAMILY_OPTIONS,
+  SCORE_OPTIONS,
   SORT_OPTIONS,
   type FamilyFilter,
+  type ScoreSource,
   type SortKey,
 } from '../lib/playFilters';
 
 interface PlaysControlsProps {
   sort: SortKey;
   family: FamilyFilter;
+  source: ScoreSource;
   filtersOn: boolean;
   onSortChange: (sort: SortKey) => void;
   onFamilyChange: (family: FamilyFilter) => void;
+  onSourceChange: (source: ScoreSource) => void;
   onReset: () => void;
 }
 
 export function PlaysControls({
   sort,
   family,
+  source,
   filtersOn,
   onSortChange,
   onFamilyChange,
+  onSourceChange,
   onReset,
 }: PlaysControlsProps) {
   return (
     <div className="plays-controls">
+      <fieldset className="plays-control" aria-labelledby="plays-source-label">
+        <span className="plays-control__label" id="plays-source-label">
+          Scores
+        </span>
+        <div className="filter-row">
+          {SCORE_OPTIONS.map((option) => (
+            <button
+              key={option.key}
+              type="button"
+              className={`filter-chip${source === option.key ? ' is-active' : ''}`}
+              aria-pressed={source === option.key}
+              onClick={() => onSourceChange(option.key)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
       <fieldset className="plays-control" aria-labelledby="plays-sort-label">
         <span className="plays-control__label" id="plays-sort-label">
           Sort by

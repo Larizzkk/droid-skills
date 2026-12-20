@@ -240,6 +240,21 @@ describe('App', () => {
     expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
   });
 
+  it('switches the list to every score on record', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'All scores' }));
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Every score on the record' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'All scores by PP' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Top 50' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'What builds the top 50' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Top 50 plays by PP' })).toBeInTheDocument();
+  });
+
   it('copies a share link and shows a confirmation toast', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

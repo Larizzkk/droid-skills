@@ -5,9 +5,11 @@ import { getChipFamily } from '../lib/mods';
 import {
   DEFAULT_VISIBLE,
   buildRows,
+  collectPlays,
   listLabel,
   sortLabel,
   type FamilyFilter,
+  type ScoreSource,
   type SortKey,
 } from '../lib/playFilters';
 import { formatPercent } from '../lib/format';
@@ -23,29 +25,31 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
   const [expanded, setExpanded] = useState(false);
   const [sort, setSort] = useState<SortKey>('pp');
   const [family, setFamily] = useState<FamilyFilter>('all');
+  const [source, setSource] = useState<ScoreSource>('top');
 
-  const plays = [...profile.Top50Plays].sort(
-    (first, second) => (second.MapPP ?? 0) - (first.MapPP ?? 0),
-  );
+  const plays = collectPlays(profile, source);
   const rows = buildRows(plays, sort, family);
   const visibleRows = expanded ? rows : rows.slice(0, DEFAULT_VISIBLE);
   const modUsage = getModUsage(plays).filter((mod) => mod.count > 0);
   const hiddenCount = Math.max(0, rows.length - DEFAULT_VISIBLE);
-  const filtersOn = sort !== 'pp' || family !== 'all';
+  const filtersOn = sort !== 'pp' || family !== 'all' || source !== 'top';
+  const allScores = source === 'all';
 
   const resetFilters = () => {
     setSort('pp');
     setFamily('all');
+    setSource('top');
     setExpanded(false);
   };
 
   return (
     <section id="plays" className="section reveal" aria-labelledby="plays-title">
       <div className="section-head">
-        <h2 id="plays-title">What builds the top 50</h2>
+        <h2 id="plays-title">{allScores ? 'Every score on the record' : 'What builds the top 50'}</h2>
         <p>
-          Your best scores by PP, with mods, accuracy, and combo exactly as the public osu!droid
-          API returns them.
+          {allScores
+            ? 'The ranked top 50 together with the last 50 played, one list, with mods, accuracy, and combo exactly as the public osu!droid API returns them.'
+            : 'Your best scores by PP, with mods, accuracy, and combo exactly as the public osu!droid API returns them.'}
         </p>
       </div>
 
@@ -66,7 +70,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
           <div className="panel mods-card">
             <div className="panel-head">
               <div>
-                <h3>Mods in the top 50</h3>
+                <h3>{allScores ? 'Mods across all scores' : 'Mods in the top 50'}</h3>
                 <p className="panel-sub">
                   A score can count toward several mods. Tap a row to filter the list below.
                 </p>
@@ -77,9 +81,16 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
             </div>
 
             {modUsage.length === 0 ? (
-              <p className="mods-empty">No top-50 plays used mods.</p>
+              <p className="mods-empty">
+                {allScores ? 'No scores in this view used mods.' : 'No top-50 plays used mods.'}
+              </p>
             ) : (
-              <ul className="mod-usage" aria-label="Mod usage in the top 50">
+              <ul
+                className="mod-usage"
+                aria-label={
+                  allScores ? 'Mod usage across all scores' : 'Mod usage in the top 50'
+                }
+              >
                 {modUsage.map((mod) => {
                   const modFamily = getChipFamily(mod.name);
                   const color = FAMILY_COLORS[modFamily];
@@ -120,7 +131,7 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
           <div className="panel plays-card">
             <div className="panel-head">
               <div>
-                <h3>Top plays</h3>
+                <h3>{allScores ? 'All scores' : 'Top plays'}</h3>
                 <p className="panel-sub">
                   {sort === 'date' ? 'Newest first' : `${sortLabel(sort)}, highest first`}. On
                   phones the list switches to cards.
@@ -134,16 +145,18 @@ export function PlaysSection({ profile }: PlaysSectionProps) {
             <PlaysControls
               sort={sort}
               family={family}
+              source={source}
               filtersOn={filtersOn}
               onSortChange={setSort}
               onFamilyChange={setFamily}
+              onSourceChange={setSource}
               onReset={resetFilters}
             />
 
             <PlayList
               rows={rows}
               visibleRows={visibleRows}
-              label={listLabel(sort, family)}
+              label={listLabel(sort, family, source)}
               expanded={expanded}
               hiddenCount={hiddenCount}
               onToggleExpand={() => setExpanded((value) => !value)}
