@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildRows, listLabel } from './playFilters';
-import { makeScore } from '../test/fixtures';
+import { buildRows, collectPlays, listLabel } from './playFilters';
+import { makeProfile, makeScore } from '../test/fixtures';
 
 const PLAYS = [
   makeScore({ ScoreId: 1, MapPP: 300, MapAccuracy: 0.95, MapCombo: 400, Mods: [{ acronym: 'HD' }] }),
@@ -60,5 +60,32 @@ describe('listLabel', () => {
     expect(listLabel('accuracy', 'all')).toBe('Top 50 plays, accuracy');
     expect(listLabel('pp', 'easy')).toBe('Top 50 plays, pp with easy mods');
     expect(listLabel('date', 'none')).toBe('Top 50 plays, date with no mods');
+  });
+
+  it('switches the headline when the list reads every score', () => {
+    expect(listLabel('pp', 'all', 'all')).toBe('All scores by PP');
+    expect(listLabel('date', 'reading', 'all')).toBe('All scores, date with reading mods');
+  });
+});
+
+describe('collectPlays', () => {
+  const profile = makeProfile({
+    Top50Plays: [makeScore({ ScoreId: 1 }), makeScore({ ScoreId: 2 })],
+    Last50Scores: [makeScore({ ScoreId: 2 }), makeScore({ ScoreId: 3 })],
+  });
+
+  it('returns only the ranked window for the top source', () => {
+    expect(collectPlays(profile, 'top').map((score) => score.ScoreId)).toEqual([1, 2]);
+  });
+
+  it('unions both windows and keeps a shared score once', () => {
+    expect(collectPlays(profile, 'all').map((score) => score.ScoreId)).toEqual([1, 2, 3]);
+  });
+
+  it('reads an empty profile without throwing', () => {
+    const empty = makeProfile({ Top50Plays: [], Last50Scores: [] });
+
+    expect(collectPlays(empty, 'top')).toEqual([]);
+    expect(collectPlays(empty, 'all')).toEqual([]);
   });
 });

@@ -1,4 +1,4 @@
-import type { DroidScore } from '../types/osudroid';
+import type { DroidProfile, DroidScore } from '../types/osudroid';
 import { gradeColor, normalizeGrade, parseMapTitle } from './charts';
 import { getModFamily, getModSummary, normalizeMods, type ModFamily, type ModSummary } from './mods';
 import { normalizeAccuracy } from './skills';
@@ -21,6 +21,9 @@ export type SortKey = 'pp' | 'accuracy' | 'combo' | 'date';
 
 export type FamilyFilter = ModFamily | 'all';
 
+/** Which pool the list reads from: the ranked top 50 or every score on record. */
+export type ScoreSource = 'top' | 'all';
+
 export const DEFAULT_VISIBLE = 10;
 
 export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
@@ -28,6 +31,11 @@ export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'accuracy', label: 'Accuracy' },
   { key: 'combo', label: 'Combo' },
   { key: 'date', label: 'Date' },
+];
+
+export const SCORE_OPTIONS: { key: ScoreSource; label: string }[] = [
+  { key: 'top', label: 'Top 50' },
+  { key: 'all', label: 'All scores' },
 ];
 
 export const FAMILY_OPTIONS: { key: FamilyFilter; label: string }[] = [
@@ -101,6 +109,28 @@ export function buildRows(plays: DroidScore[], sort: SortKey, family: FamilyFilt
     .map((row, index) => ({ ...row, index }));
 }
 
+/**
+ * Picks the score pool for the list. The API hands out two windows that
+ * overlap: the ranked top 50 and the last 50 played. "All scores" is their
+ * union, deduped by score id, so a play that sits in both shows up once.
+ */
+export function collectPlays(
+  profile: Pick<DroidProfile, 'Top50Plays' | 'Last50Scores'>,
+  source: ScoreSource,
+): DroidScore[] {
+  const top = profile.Top50Plays ?? [];
+  if (source === 'top') return [...top];
+
+  const seen = new Set<number>();
+  const merged: DroidScore[] = [];
+  for (const score of [...top, ...(profile.Last50Scores ?? [])]) {
+    if (seen.has(score.ScoreId)) continue;
+    seen.add(score.ScoreId);
+    merged.push(score);
+  }
+  return merged;
+}
+
 function familySuffix(family: FamilyFilter): string {
   if (family === 'all') return '';
   // "No mods" already ends in "mods", so it would read "no mods mods".
@@ -110,7 +140,12 @@ function familySuffix(family: FamilyFilter): string {
 }
 
 /** The list label stays "Top 50 plays by PP" while the view is untouched. */
-export function listLabel(sort: SortKey, family: FamilyFilter): string {
-  if (family === 'all' && sort === 'pp') return 'Top 50 plays by PP';
-  return `Top 50 plays, ${sortLabel(sort).toLowerCase()}${familySuffix(family)}`;
+export function listLabel(
+  sort: SortKey,
+  family: FamilyFilter,
+  source: ScoreSource = 'top',
+): string {
+  const headline = source === 'all' ? 'All scores' : 'Top 50 plays';
+  if (family === 'all' && sort === 'pp') return `${headline} by PP`;
+  return `${headline}, ${sortLabel(sort).toLowerCase()}${familySuffix(family)}`;
 }
